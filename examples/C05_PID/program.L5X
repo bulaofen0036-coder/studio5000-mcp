@@ -1,0 +1,667 @@
+﻿<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<RSLogix5000Content SchemaRevision="1.0" SoftwareRevision="37.00" TargetName="C05_PID" TargetType="Program" ContainsContext="true" ExportDate="Tue Dec 08 00:19:57 2026" ExportOptions="References NoRawData L5KData DecoratedData Context ProductDefinedTypes IOTags Dependencies ForceProtectedEncoding AllProjDocTrans">
+<Controller Use="Context" Name="AbCases">
+<DataTypes Use="Context">
+<DataType Name="BOOL" Family="NoFamily" Class="ProductDefined"/>
+<DataType Name="DINT" Family="NoFamily" Class="ProductDefined"/>
+<DataType Name="PID" Family="NoFamily" Class="ProductDefined">
+<Members>
+<Member Name="CTL" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write"/>
+<Member Name="EN" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="CTL" BitNumber="31" ExternalAccess="Read/Write"/>
+<Member Name="CT" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="CTL" BitNumber="30" ExternalAccess="Read/Write"/>
+<Member Name="CL" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="CTL" BitNumber="29" ExternalAccess="Read/Write"/>
+<Member Name="PVT" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="CTL" BitNumber="28" ExternalAccess="Read/Write"/>
+<Member Name="DOE" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="CTL" BitNumber="27" ExternalAccess="Read/Write"/>
+<Member Name="SWM" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="CTL" BitNumber="26" ExternalAccess="Read/Write"/>
+<Member Name="CA" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="CTL" BitNumber="25" ExternalAccess="Read/Write"/>
+<Member Name="MO" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="CTL" BitNumber="24" ExternalAccess="Read/Write"/>
+<Member Name="PE" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="CTL" BitNumber="23" ExternalAccess="Read/Write"/>
+<Member Name="NDF" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="CTL" BitNumber="22" ExternalAccess="Read/Write"/>
+<Member Name="NOBC" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="CTL" BitNumber="21" ExternalAccess="Read/Write"/>
+<Member Name="NOZC" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="CTL" BitNumber="20" ExternalAccess="Read/Write"/>
+<Member Name="INI" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="CTL" BitNumber="15" ExternalAccess="Read/Write"/>
+<Member Name="SPOR" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="CTL" BitNumber="14" ExternalAccess="Read/Write"/>
+<Member Name="OLL" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="CTL" BitNumber="13" ExternalAccess="Read/Write"/>
+<Member Name="OLH" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="CTL" BitNumber="12" ExternalAccess="Read/Write"/>
+<Member Name="EWD" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="CTL" BitNumber="11" ExternalAccess="Read/Write"/>
+<Member Name="DVNA" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="CTL" BitNumber="10" ExternalAccess="Read/Write"/>
+<Member Name="DVPA" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="CTL" BitNumber="9" ExternalAccess="Read/Write"/>
+<Member Name="PVLA" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="CTL" BitNumber="8" ExternalAccess="Read/Write"/>
+<Member Name="PVHA" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="CTL" BitNumber="7" ExternalAccess="Read/Write"/>
+<Member Name="SP" DataType="REAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write"/>
+<Member Name="KP" DataType="REAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write"/>
+<Member Name="KI" DataType="REAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write"/>
+<Member Name="KD" DataType="REAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write"/>
+<Member Name="BIAS" DataType="REAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write"/>
+<Member Name="MAXS" DataType="REAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write"/>
+<Member Name="MINS" DataType="REAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write"/>
+<Member Name="DB" DataType="REAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write"/>
+<Member Name="SO" DataType="REAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write"/>
+<Member Name="MAXO" DataType="REAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write"/>
+<Member Name="MINO" DataType="REAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write"/>
+<Member Name="UPD" DataType="REAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write"/>
+<Member Name="PV" DataType="REAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write"/>
+<Member Name="ERR" DataType="REAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write"/>
+<Member Name="OUT" DataType="REAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write"/>
+<Member Name="PVH" DataType="REAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write"/>
+<Member Name="PVL" DataType="REAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write"/>
+<Member Name="DVP" DataType="REAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write"/>
+<Member Name="DVN" DataType="REAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write"/>
+<Member Name="PVDB" DataType="REAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write"/>
+<Member Name="DVDB" DataType="REAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write"/>
+<Member Name="MAXI" DataType="REAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write"/>
+<Member Name="MINI" DataType="REAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write"/>
+<Member Name="TIE" DataType="REAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write"/>
+<Member Name="MAXCV" DataType="REAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write"/>
+<Member Name="MINCV" DataType="REAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write"/>
+<Member Name="MINTIE" DataType="REAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write"/>
+<Member Name="MAXTIE" DataType="REAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write"/>
+<Member Name="DATA" DataType="REAL" Dimension="17" Radix="Float" Hidden="false" ExternalAccess="Read/Write"/>
+</Members>
+</DataType>
+<DataType Name="REAL" Family="NoFamily" Class="ProductDefined"/>
+</DataTypes>
+<Programs Use="Context">
+<Program Use="Target" Name="C05_PID" TestEdits="false" MainRoutineName="MainRoutine" Disabled="false" UseAsFolder="false">
+<Description>
+<![CDATA[C05: 液位 PID 控制（PIDE 指令，手动/自动无扰切换，输出限幅与急停安全输出）]]>
+</Description>
+<Tags>
+<Tag Name="Auto_Mode" TagType="Base" DataType="BOOL" Radix="Decimal" Constant="false" ExternalAccess="Read/Write" OpcUaAccess="None">
+<Description>
+<![CDATA[自动模式选择（1=自动，0=手动）]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[0]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="BOOL" Radix="Decimal" Value="0"/>
+</Data>
+</Tag>
+<Tag Name="CV_Raw" TagType="Base" DataType="REAL" Radix="Float" Constant="false" ExternalAccess="Read/Write" OpcUaAccess="None">
+<Description>
+<![CDATA[PID 原始控制输出(%)]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[0.00000000e+000]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</Data>
+</Tag>
+<Tag Name="EStop_OK" TagType="Base" DataType="BOOL" Radix="Decimal" Constant="false" ExternalAccess="Read/Write" OpcUaAccess="None">
+<Description>
+<![CDATA[急停正常（0时强制手动输出0）]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[1]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="BOOL" Radix="Decimal" Value="1"/>
+</Data>
+</Tag>
+<Tag Name="InHold_Bit" TagType="Base" DataType="BOOL" Radix="Decimal" Constant="false" ExternalAccess="Read/Write" OpcUaAccess="None">
+<Description>
+<![CDATA[保持位]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[0]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="BOOL" Radix="Decimal" Value="0"/>
+</Data>
+</Tag>
+<Tag Name="InHold_Val" TagType="Base" DataType="REAL" Radix="Float" Constant="false" ExternalAccess="Read/Write" OpcUaAccess="None">
+<Description>
+<![CDATA[保持值]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[0.00000000e+000]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</Data>
+</Tag>
+<Tag Name="Is_Auto" TagType="Base" DataType="BOOL" Radix="Decimal" Constant="false" ExternalAccess="Read/Write" OpcUaAccess="None">
+<Description>
+<![CDATA[当前处于自动状态]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[0]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="BOOL" Radix="Decimal" Value="0"/>
+</Data>
+</Tag>
+<Tag Name="Is_Manual" TagType="Base" DataType="BOOL" Radix="Decimal" Constant="false" ExternalAccess="Read/Write" OpcUaAccess="None">
+<Description>
+<![CDATA[当前处于手动状态]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[0]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="BOOL" Radix="Decimal" Value="0"/>
+</Data>
+</Tag>
+<Tag Name="Kd" TagType="Base" DataType="REAL" Radix="Float" Constant="false" ExternalAccess="Read/Write" OpcUaAccess="None">
+<Description>
+<![CDATA[微分增益]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[0.00000000e+000]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</Data>
+</Tag>
+<Tag Name="Ki" TagType="Base" DataType="REAL" Radix="Float" Constant="false" ExternalAccess="Read/Write" OpcUaAccess="None">
+<Description>
+<![CDATA[积分增益]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[2.00000000e-001]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="REAL" Radix="Float" Value="0.2"/>
+</Data>
+</Tag>
+<Tag Name="Kp" TagType="Base" DataType="REAL" Radix="Float" Constant="false" ExternalAccess="Read/Write" OpcUaAccess="None">
+<Description>
+<![CDATA[比例增益]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[2.00000000e+000]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="REAL" Radix="Float" Value="2.0"/>
+</Data>
+</Tag>
+<Tag Name="LevelCtrl" TagType="Base" DataType="PID" Constant="false" ExternalAccess="Read/Write" OpcUaAccess="None">
+<Description>
+<![CDATA[液位 PID 控制结构]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[[0,0.00000000e+000,0.00000000e+000,0.00000000e+000,0.00000000e+000,0.00000000e+000,0.00000000e+000
+		,0.00000000e+000,0.00000000e+000,0.00000000e+000,0.00000000e+000,0.00000000e+000,0.00000000e+000
+		,0.00000000e+000,0.00000000e+000,0.00000000e+000,0.00000000e+000,0.00000000e+000,0.00000000e+000
+		,0.00000000e+000,0.00000000e+000,0.00000000e+000,0.00000000e+000,0.00000000e+000,0.00000000e+000
+		,0.00000000e+000,0.00000000e+000,0.00000000e+000,0.00000000e+000,[0.00000000e+000,0.00000000e+000
+		,0.00000000e+000,0.00000000e+000,0.00000000e+000,0.00000000e+000,0.00000000e+000,0.00000000e+000
+		,0.00000000e+000,0.00000000e+000,0.00000000e+000,0.00000000e+000,0.00000000e+000,0.00000000e+000
+		,0.00000000e+000,0.00000000e+000,0.00000000e+000]]]]>
+</Data>
+<Data Format="Decorated">
+<Structure DataType="PID">
+<DataValueMember Name="CTL" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="EN" DataType="BOOL" Value="0"/>
+<DataValueMember Name="CT" DataType="BOOL" Value="0"/>
+<DataValueMember Name="CL" DataType="BOOL" Value="0"/>
+<DataValueMember Name="PVT" DataType="BOOL" Value="0"/>
+<DataValueMember Name="DOE" DataType="BOOL" Value="0"/>
+<DataValueMember Name="SWM" DataType="BOOL" Value="0"/>
+<DataValueMember Name="CA" DataType="BOOL" Value="0"/>
+<DataValueMember Name="MO" DataType="BOOL" Value="0"/>
+<DataValueMember Name="PE" DataType="BOOL" Value="0"/>
+<DataValueMember Name="NDF" DataType="BOOL" Value="0"/>
+<DataValueMember Name="NOBC" DataType="BOOL" Value="0"/>
+<DataValueMember Name="NOZC" DataType="BOOL" Value="0"/>
+<DataValueMember Name="INI" DataType="BOOL" Value="0"/>
+<DataValueMember Name="SPOR" DataType="BOOL" Value="0"/>
+<DataValueMember Name="OLL" DataType="BOOL" Value="0"/>
+<DataValueMember Name="OLH" DataType="BOOL" Value="0"/>
+<DataValueMember Name="EWD" DataType="BOOL" Value="0"/>
+<DataValueMember Name="DVNA" DataType="BOOL" Value="0"/>
+<DataValueMember Name="DVPA" DataType="BOOL" Value="0"/>
+<DataValueMember Name="PVLA" DataType="BOOL" Value="0"/>
+<DataValueMember Name="PVHA" DataType="BOOL" Value="0"/>
+<DataValueMember Name="SP" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="KP" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="KI" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="KD" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="BIAS" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="MAXS" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="MINS" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="DB" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="SO" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="MAXO" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="MINO" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="UPD" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="PV" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="ERR" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="OUT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="PVH" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="PVL" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="DVP" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="DVN" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="PVDB" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="DVDB" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="MAXI" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="MINI" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="TIE" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="MAXCV" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="MINCV" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="MINTIE" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="MAXTIE" DataType="REAL" Radix="Float" Value="0.0"/>
+<ArrayMember Name="DATA" DataType="REAL" Dimensions="17" Radix="Float">
+<Element Index="[0]" Value="0.0"/>
+<Element Index="[1]" Value="0.0"/>
+<Element Index="[2]" Value="0.0"/>
+<Element Index="[3]" Value="0.0"/>
+<Element Index="[4]" Value="0.0"/>
+<Element Index="[5]" Value="0.0"/>
+<Element Index="[6]" Value="0.0"/>
+<Element Index="[7]" Value="0.0"/>
+<Element Index="[8]" Value="0.0"/>
+<Element Index="[9]" Value="0.0"/>
+<Element Index="[10]" Value="0.0"/>
+<Element Index="[11]" Value="0.0"/>
+<Element Index="[12]" Value="0.0"/>
+<Element Index="[13]" Value="0.0"/>
+<Element Index="[14]" Value="0.0"/>
+<Element Index="[15]" Value="0.0"/>
+<Element Index="[16]" Value="0.0"/>
+</ArrayMember>
+</Structure>
+</Data>
+</Tag>
+<Tag Name="Man_Out_Pct" TagType="Base" DataType="REAL" Radix="Float" Constant="false" ExternalAccess="Read/Write" OpcUaAccess="None">
+<Description>
+<![CDATA[手动输出给定(%)]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[0.00000000e+000]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</Data>
+</Tag>
+<Tag Name="MasterDummy" TagType="Base" DataType="PID" Constant="false" ExternalAccess="Read/Write" OpcUaAccess="None">
+<Description>
+<![CDATA[级联主环占位（未用）]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[[0,0.00000000e+000,0.00000000e+000,0.00000000e+000,0.00000000e+000,0.00000000e+000,0.00000000e+000
+		,0.00000000e+000,0.00000000e+000,0.00000000e+000,0.00000000e+000,0.00000000e+000,0.00000000e+000
+		,0.00000000e+000,0.00000000e+000,0.00000000e+000,0.00000000e+000,0.00000000e+000,0.00000000e+000
+		,0.00000000e+000,0.00000000e+000,0.00000000e+000,0.00000000e+000,0.00000000e+000,0.00000000e+000
+		,0.00000000e+000,0.00000000e+000,0.00000000e+000,0.00000000e+000,[0.00000000e+000,0.00000000e+000
+		,0.00000000e+000,0.00000000e+000,0.00000000e+000,0.00000000e+000,0.00000000e+000,0.00000000e+000
+		,0.00000000e+000,0.00000000e+000,0.00000000e+000,0.00000000e+000,0.00000000e+000,0.00000000e+000
+		,0.00000000e+000,0.00000000e+000,0.00000000e+000]]]]>
+</Data>
+<Data Format="Decorated">
+<Structure DataType="PID">
+<DataValueMember Name="CTL" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="EN" DataType="BOOL" Value="0"/>
+<DataValueMember Name="CT" DataType="BOOL" Value="0"/>
+<DataValueMember Name="CL" DataType="BOOL" Value="0"/>
+<DataValueMember Name="PVT" DataType="BOOL" Value="0"/>
+<DataValueMember Name="DOE" DataType="BOOL" Value="0"/>
+<DataValueMember Name="SWM" DataType="BOOL" Value="0"/>
+<DataValueMember Name="CA" DataType="BOOL" Value="0"/>
+<DataValueMember Name="MO" DataType="BOOL" Value="0"/>
+<DataValueMember Name="PE" DataType="BOOL" Value="0"/>
+<DataValueMember Name="NDF" DataType="BOOL" Value="0"/>
+<DataValueMember Name="NOBC" DataType="BOOL" Value="0"/>
+<DataValueMember Name="NOZC" DataType="BOOL" Value="0"/>
+<DataValueMember Name="INI" DataType="BOOL" Value="0"/>
+<DataValueMember Name="SPOR" DataType="BOOL" Value="0"/>
+<DataValueMember Name="OLL" DataType="BOOL" Value="0"/>
+<DataValueMember Name="OLH" DataType="BOOL" Value="0"/>
+<DataValueMember Name="EWD" DataType="BOOL" Value="0"/>
+<DataValueMember Name="DVNA" DataType="BOOL" Value="0"/>
+<DataValueMember Name="DVPA" DataType="BOOL" Value="0"/>
+<DataValueMember Name="PVLA" DataType="BOOL" Value="0"/>
+<DataValueMember Name="PVHA" DataType="BOOL" Value="0"/>
+<DataValueMember Name="SP" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="KP" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="KI" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="KD" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="BIAS" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="MAXS" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="MINS" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="DB" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="SO" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="MAXO" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="MINO" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="UPD" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="PV" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="ERR" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="OUT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="PVH" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="PVL" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="DVP" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="DVN" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="PVDB" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="DVDB" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="MAXI" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="MINI" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="TIE" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="MAXCV" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="MINCV" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="MINTIE" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="MAXTIE" DataType="REAL" Radix="Float" Value="0.0"/>
+<ArrayMember Name="DATA" DataType="REAL" Dimensions="17" Radix="Float">
+<Element Index="[0]" Value="0.0"/>
+<Element Index="[1]" Value="0.0"/>
+<Element Index="[2]" Value="0.0"/>
+<Element Index="[3]" Value="0.0"/>
+<Element Index="[4]" Value="0.0"/>
+<Element Index="[5]" Value="0.0"/>
+<Element Index="[6]" Value="0.0"/>
+<Element Index="[7]" Value="0.0"/>
+<Element Index="[8]" Value="0.0"/>
+<Element Index="[9]" Value="0.0"/>
+<Element Index="[10]" Value="0.0"/>
+<Element Index="[11]" Value="0.0"/>
+<Element Index="[12]" Value="0.0"/>
+<Element Index="[13]" Value="0.0"/>
+<Element Index="[14]" Value="0.0"/>
+<Element Index="[15]" Value="0.0"/>
+<Element Index="[16]" Value="0.0"/>
+</ArrayMember>
+</Structure>
+</Data>
+</Tag>
+<Tag Name="Out_Max_Pct" TagType="Base" DataType="REAL" Radix="Float" Constant="false" ExternalAccess="Read/Write" OpcUaAccess="None">
+<Description>
+<![CDATA[输出限幅上限(%)]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[1.00000000e+002]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="REAL" Radix="Float" Value="100.0"/>
+</Data>
+</Tag>
+<Tag Name="Out_Min_Pct" TagType="Base" DataType="REAL" Radix="Float" Constant="false" ExternalAccess="Read/Write" OpcUaAccess="None">
+<Description>
+<![CDATA[输出限幅下限(%)]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[0.00000000e+000]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</Data>
+</Tag>
+<Tag Name="Prev_Auto" TagType="Base" DataType="BOOL" Radix="Decimal" Constant="false" ExternalAccess="Read/Write" OpcUaAccess="None">
+<Description>
+<![CDATA[上一周期自动模式记忆（用于无扰跟踪）]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[0]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="BOOL" Radix="Decimal" Value="0"/>
+</Data>
+</Tag>
+<Tag Name="PV_Level" TagType="Base" DataType="REAL" Radix="Float" Constant="false" ExternalAccess="Read/Write" OpcUaAccess="None">
+<Description>
+<![CDATA[当前液位测量值(m)]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[0.00000000e+000]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</Data>
+</Tag>
+<Tag Name="SP_Level" TagType="Base" DataType="REAL" Radix="Float" Constant="false" ExternalAccess="Read/Write" OpcUaAccess="None">
+<Description>
+<![CDATA[液位设定值(m)]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[2.50000000e+000]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="REAL" Radix="Float" Value="2.5"/>
+</Data>
+</Tag>
+<Tag Name="Tieback_Pct" TagType="Base" DataType="REAL" Radix="Float" Constant="false" ExternalAccess="Read/Write" OpcUaAccess="None">
+<Description>
+<![CDATA[手动跟踪回授值(%)]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[0.00000000e+000]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</Data>
+</Tag>
+<Tag Name="Valve_Out_Pct" TagType="Base" DataType="REAL" Radix="Float" Constant="false" ExternalAccess="Read/Write" OpcUaAccess="None">
+<Description>
+<![CDATA[调节阀最终开度输出(%)]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[0.00000000e+000]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</Data>
+</Tag>
+</Tags>
+<Routines>
+<Routine Name="MainRoutine" Type="ST">
+<STContent>
+<Line Number="0">
+<![CDATA[// C05_PID: 液位 PID 控制，带手动/自动无扰切换、输出限幅与急停安全输出]]>
+</Line>
+<Line Number="1">
+<![CDATA[IF S:FS THEN]]>
+</Line>
+<Line Number="2">
+<![CDATA[    LevelCtrl.UPD := 0.01;           // 10ms 周期任务刷新周期]]>
+</Line>
+<Line Number="3">
+<![CDATA[    LevelCtrl.MINS := 0.0;]]>
+</Line>
+<Line Number="4">
+<![CDATA[    LevelCtrl.MAXS := 5.0;]]>
+</Line>
+<Line Number="5">
+<![CDATA[    LevelCtrl.MINI := 0.0;]]>
+</Line>
+<Line Number="6">
+<![CDATA[    LevelCtrl.MAXI := 5.0;]]>
+</Line>
+<Line Number="7">
+<![CDATA[    LevelCtrl.MINO := 0.0;]]>
+</Line>
+<Line Number="8">
+<![CDATA[    LevelCtrl.MAXO := 100.0;]]>
+</Line>
+<Line Number="9">
+<![CDATA[    LevelCtrl.SWM := 1;              // 上电默认手动模式]]>
+</Line>
+<Line Number="10">
+<![CDATA[    LevelCtrl.SO := 0.0;]]>
+</Line>
+<Line Number="11">
+<![CDATA[    Man_Out_Pct := 0.0;]]>
+</Line>
+<Line Number="12">
+<![CDATA[    Prev_Auto := 0;]]>
+</Line>
+<Line Number="13">
+<![CDATA[END_IF;]]>
+</Line>
+<Line Number="14">
+<![CDATA[]]>
+</Line>
+<Line Number="15">
+<![CDATA[// 同步 PID 参数与限幅]]>
+</Line>
+<Line Number="16">
+<![CDATA[LevelCtrl.SP := SP_Level;]]>
+</Line>
+<Line Number="17">
+<![CDATA[LevelCtrl.KP := Kp;]]>
+</Line>
+<Line Number="18">
+<![CDATA[LevelCtrl.KI := Ki;]]>
+</Line>
+<Line Number="19">
+<![CDATA[LevelCtrl.KD := Kd;]]>
+</Line>
+<Line Number="20">
+<![CDATA[LevelCtrl.MINO := Out_Min_Pct;]]>
+</Line>
+<Line Number="21">
+<![CDATA[LevelCtrl.MAXO := Out_Max_Pct;]]>
+</Line>
+<Line Number="22">
+<![CDATA[]]>
+</Line>
+<Line Number="23">
+<![CDATA[// 急停优先：急停拍下时强制切手动并将输出置 0]]>
+</Line>
+<Line Number="24">
+<![CDATA[IF NOT EStop_OK THEN]]>
+</Line>
+<Line Number="25">
+<![CDATA[    LevelCtrl.SWM := 1;]]>
+</Line>
+<Line Number="26">
+<![CDATA[    Man_Out_Pct := 0.0;]]>
+</Line>
+<Line Number="27">
+<![CDATA[    LevelCtrl.SO := 0.0;]]>
+</Line>
+<Line Number="28">
+<![CDATA[    Tieback_Pct := 0.0;]]>
+</Line>
+<Line Number="29">
+<![CDATA[    Prev_Auto := 0;]]>
+</Line>
+<Line Number="30">
+<![CDATA[ELSIF Auto_Mode THEN]]>
+</Line>
+<Line Number="31">
+<![CDATA[    // 手动->自动：SWM 由 1->0，PID 从当前 SO 无扰切入自动]]>
+</Line>
+<Line Number="32">
+<![CDATA[    LevelCtrl.SWM := 0;]]>
+</Line>
+<Line Number="33">
+<![CDATA[    Prev_Auto := 1;]]>
+</Line>
+<Line Number="34">
+<![CDATA[ELSE]]>
+</Line>
+<Line Number="35">
+<![CDATA[    // 自动->手动：首扫将手动给定跟踪至当前输出，实现无扰切换]]>
+</Line>
+<Line Number="36">
+<![CDATA[    IF Prev_Auto THEN]]>
+</Line>
+<Line Number="37">
+<![CDATA[        Man_Out_Pct := Valve_Out_Pct;]]>
+</Line>
+<Line Number="38">
+<![CDATA[        Prev_Auto := 0;]]>
+</Line>
+<Line Number="39">
+<![CDATA[    END_IF;]]>
+</Line>
+<Line Number="40">
+<![CDATA[    // 手动输出限幅]]>
+</Line>
+<Line Number="41">
+<![CDATA[    IF Man_Out_Pct > Out_Max_Pct THEN]]>
+</Line>
+<Line Number="42">
+<![CDATA[        Man_Out_Pct := Out_Max_Pct;]]>
+</Line>
+<Line Number="43">
+<![CDATA[    ELSIF Man_Out_Pct < Out_Min_Pct THEN]]>
+</Line>
+<Line Number="44">
+<![CDATA[        Man_Out_Pct := Out_Min_Pct;]]>
+</Line>
+<Line Number="45">
+<![CDATA[    END_IF;]]>
+</Line>
+<Line Number="46">
+<![CDATA[    LevelCtrl.SWM := 1;]]>
+</Line>
+<Line Number="47">
+<![CDATA[    LevelCtrl.SO := Man_Out_Pct;]]>
+</Line>
+<Line Number="48">
+<![CDATA[    Tieback_Pct := Man_Out_Pct;]]>
+</Line>
+<Line Number="49">
+<![CDATA[END_IF;]]>
+</Line>
+<Line Number="50">
+<![CDATA[]]>
+</Line>
+<Line Number="51">
+<![CDATA[// 执行 PID 运算]]>
+</Line>
+<Line Number="52">
+<![CDATA[PID(LevelCtrl, PV_Level, Tieback_Pct, CV_Raw, MasterDummy, InHold_Bit, InHold_Val);]]>
+</Line>
+<Line Number="53">
+<![CDATA[]]>
+</Line>
+<Line Number="54">
+<![CDATA[// 最终输出限幅]]>
+</Line>
+<Line Number="55">
+<![CDATA[IF CV_Raw > Out_Max_Pct THEN]]>
+</Line>
+<Line Number="56">
+<![CDATA[    Valve_Out_Pct := Out_Max_Pct;]]>
+</Line>
+<Line Number="57">
+<![CDATA[ELSIF CV_Raw < Out_Min_Pct THEN]]>
+</Line>
+<Line Number="58">
+<![CDATA[    Valve_Out_Pct := Out_Min_Pct;]]>
+</Line>
+<Line Number="59">
+<![CDATA[ELSE]]>
+</Line>
+<Line Number="60">
+<![CDATA[    Valve_Out_Pct := CV_Raw;]]>
+</Line>
+<Line Number="61">
+<![CDATA[END_IF;]]>
+</Line>
+<Line Number="62">
+<![CDATA[]]>
+</Line>
+<Line Number="63">
+<![CDATA[// 自动模式下持续跟踪手动给定，保证随时无扰切回手动]]>
+</Line>
+<Line Number="64">
+<![CDATA[IF (NOT LevelCtrl.SWM) AND EStop_OK THEN]]>
+</Line>
+<Line Number="65">
+<![CDATA[    Man_Out_Pct := Valve_Out_Pct;]]>
+</Line>
+<Line Number="66">
+<![CDATA[    Tieback_Pct := Valve_Out_Pct;]]>
+</Line>
+<Line Number="67">
+<![CDATA[END_IF;]]>
+</Line>
+<Line Number="68">
+<![CDATA[]]>
+</Line>
+<Line Number="69">
+<![CDATA[Is_Auto := NOT LevelCtrl.SWM;]]>
+</Line>
+<Line Number="70">
+<![CDATA[Is_Manual := LevelCtrl.SWM;]]>
+</Line>
+</STContent>
+</Routine>
+</Routines>
+</Program>
+</Programs>
+</Controller>
+</RSLogix5000Content>

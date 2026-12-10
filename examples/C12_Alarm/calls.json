@@ -1,0 +1,37 @@
+[
+  {
+    "tool": "ConfigureInstructionAlarm",
+    "args": {
+      "name": "ALMD_HighLevel",
+      "alarmType": "ALARM_DIGITAL",
+      "parameters": "{\"Severity\": \"800\", \"MinDurationPRE\": \"500\", \"AckRequired\": \"true\", \"Latched\": \"true\"}",
+      "description": "C12: 高液位数字量指令报警（ALMD，需确认且锁存）"
+    }
+  },
+  {
+    "tool": "CreateProgram",
+    "args": {
+      "name": "C12_Alarm",
+      "task": "MainTask",
+      "mainRoutine": "MainRoutine",
+      "mainRoutineType": "RLL",
+      "description": "C12: ALMD 数字报警 + 确认/复位 + 声光输出"
+    }
+  },
+  {
+    "tool": "CreateTags",
+    "args": {
+      "program": "C12_Alarm",
+      "tags": "[{\"name\": \"Alarm_Input\", \"dataType\": \"BOOL\", \"value\": \"0\", \"description\": \"报警触发输入（如高液位开关）\"}, {\"name\": \"Ack_PB\", \"dataType\": \"BOOL\", \"value\": \"0\", \"description\": \"报警确认按钮\"}, {\"name\": \"Reset_PB\", \"dataType\": \"BOOL\", \"value\": \"0\", \"description\": \"报警复位按钮\"}, {\"name\": \"Disable_Alm\", \"dataType\": \"BOOL\", \"value\": \"0\", \"description\": \"报警禁用命令\"}, {\"name\": \"Enable_Alm\", \"dataType\": \"BOOL\", \"value\": \"0\", \"description\": \"报警使能命令\"}, {\"name\": \"Alm_Active\", \"dataType\": \"BOOL\", \"value\": \"0\", \"description\": \"报警激活状态\"}, {\"name\": \"Alm_Unacked\", \"dataType\": \"BOOL\", \"value\": \"0\", \"description\": \"报警未确认状态\"}, {\"name\": \"Horn_Out\", \"dataType\": \"BOOL\", \"value\": \"0\", \"description\": \"声光蜂鸣器输出（未确认时响）\"}, {\"name\": \"Lamp_Out\", \"dataType\": \"BOOL\", \"value\": \"0\", \"description\": \"报警指示灯输出（激活或未确认时亮）\"}]"
+    }
+  },
+  {
+    "tool": "WriteRungs",
+    "args": {
+      "program": "C12_Alarm",
+      "routine": "MainRoutine",
+      "mode": "append",
+      "rungs": "[{\"text\": \"XIC(Alarm_Input)ALMD(ALMD_HighLevel,Ack_PB,Reset_PB,Disable_Alm,Enable_Alm);\", \"comment\": \"执行 ALMD 数字量报警指令（含确认、复位、禁/使能）\"}, {\"text\": \"XIC(ALMD_HighLevel.InAlarm)OTE(Alm_Active);\", \"comment\": \"映射报警激活状态\"}, {\"text\": \"XIC(ALMD_HighLevel.InAlarm)XIO(ALMD_HighLevel.Acked)OTE(Alm_Unacked);\", \"comment\": \"映射报警未确认状态（激活且未确认）\"}, {\"text\": \"XIC(Alm_Unacked)OTE(Horn_Out);\", \"comment\": \"未确认时驱动声光蜂鸣器\"}, {\"text\": \"[XIC(Alm_Active),XIC(Alm_Unacked)]OTE(Lamp_Out);\", \"comment\": \"报警激活或未确认时点亮指示灯\"}]"
+    }
+  }
+]

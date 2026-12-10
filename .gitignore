@@ -1,0 +1,10 @@
+bin/
+bin_*/
+releases/
+**/obj/
+**/bin/
+*.ACD
+*.BAK
+*.Sem
+*.Wrk
+TestResults/

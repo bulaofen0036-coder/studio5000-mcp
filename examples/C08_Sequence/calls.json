@@ -1,0 +1,28 @@
+[
+  {
+    "tool": "CreateProgram",
+    "args": {
+      "name": "C08_Sequence",
+      "task": "MainTask",
+      "mainRoutine": "MainRoutine",
+      "mainRoutineType": "RLL",
+      "description": "C08: 混料罐顺序控制（进料A→进料B→搅拌定时→排料→回初始；急停复位到初始）"
+    }
+  },
+  {
+    "tool": "CreateTags",
+    "args": {
+      "program": "C08_Sequence",
+      "tags": "[{\"name\": \"Start_PB\", \"dataType\": \"BOOL\", \"value\": \"0\", \"description\": \"启动批次按钮\"}, {\"name\": \"Stop_PB\", \"dataType\": \"BOOL\", \"value\": \"0\", \"description\": \"停止并回初始按钮\"}, {\"name\": \"EStop_OK\", \"dataType\": \"BOOL\", \"value\": \"1\", \"description\": \"急停正常（0时急停复位到初始）\"}, {\"name\": \"Level_m\", \"dataType\": \"REAL\", \"value\": \"0.0\", \"description\": \"混料罐当前液位(m)\"}, {\"name\": \"Target_A_m\", \"dataType\": \"REAL\", \"value\": \"1.5\", \"description\": \"进料 A 目标液位(m)\"}, {\"name\": \"Target_B_m\", \"dataType\": \"REAL\", \"value\": \"3.0\", \"description\": \"进料 B 目标液位(m)\"}, {\"name\": \"Empty_Level_m\", \"dataType\": \"REAL\", \"value\": \"0.1\", \"description\": \"排空判定液位(m)\"}, {\"name\": \"Mix_Time_Ms\", \"dataType\": \"DINT\", \"value\": \"3000\", \"description\": \"搅拌定时设定(ms)\"}, {\"name\": \"Step_No\", \"dataType\": \"DINT\", \"value\": \"0\", \"description\": \"当前状态步号（0=初始,10=进料A,20=进料B,30=搅拌,40=排料）\"}, {\"name\": \"Batch_Done\", \"dataType\": \"BOOL\", \"value\": \"0\", \"description\": \"批次完成标志\"}, {\"name\": \"Valve_A\", \"dataType\": \"BOOL\", \"value\": \"0\", \"description\": \"进料阀 A 输出\"}, {\"name\": \"Valve_B\", \"dataType\": \"BOOL\", \"value\": \"0\", \"description\": \"进料阀 B 输出\"}, {\"name\": \"Motor_Mixer\", \"dataType\": \"BOOL\", \"value\": \"0\", \"description\": \"搅拌电机输出\"}, {\"name\": \"Valve_Drain\", \"dataType\": \"BOOL\", \"value\": \"0\", \"description\": \"排料阀输出\"}, {\"name\": \"T_Mix\", \"dataType\": \"TIMER\", \"description\": \"搅拌阶段定时器\"}]"
+    }
+  },
+  {
+    "tool": "WriteRungs",
+    "args": {
+      "program": "C08_Sequence",
+      "routine": "MainRoutine",
+      "mode": "append",
+      "rungs": "[{\"text\": \"[XIC(S:FS),XIO(EStop_OK),XIC(Stop_PB)][MOVE(0,Step_No),RES(T_Mix),OTU(Batch_Done)];\", \"comment\": \"首扫描、急停或停止时无条件复位至初始步 0\"}, {\"text\": \"GT(Mix_Time_Ms,0)MOVE(Mix_Time_Ms,T_Mix.PRE);\", \"comment\": \"同步搅拌时间预设值\"}, {\"text\": \"EQ(Step_No,0)XIC(EStop_OK)XIO(Stop_PB)XIC(Start_PB)[MOVE(10,Step_No),OTU(Batch_Done)];\", \"comment\": \"步 0→10：启动进入进料 A 阶段\"}, {\"text\": \"EQ(Step_No,10)CMP(Level_m>=Target_A_m)MOVE(20,Step_No);\", \"comment\": \"步 10→20：进料 A 达到目标液位，转进料 B\"}, {\"text\": \"EQ(Step_No,20)CMP(Level_m>=Target_B_m)MOVE(30,Step_No);\", \"comment\": \"步 20→30：进料 B 达到目标液位，转搅拌\"}, {\"text\": \"EQ(Step_No,30)XIC(EStop_OK)TON(T_Mix,3000,0);\", \"comment\": \"步 30：搅拌定时\"}, {\"text\": \"EQ(Step_No,30)XIC(T_Mix.DN)MOVE(40,Step_No);\", \"comment\": \"步 30→40：搅拌时间到，转排料\"}, {\"text\": \"EQ(Step_No,40)CMP(Level_m<=Empty_Level_m)[MOVE(0,Step_No),OTL(Batch_Done)];\", \"comment\": \"步 40→0：排料排空，置位完成标志并回初始\"}, {\"text\": \"EQ(Step_No,10)XIC(EStop_OK)OTE(Valve_A);\", \"comment\": \"步 10 输出：进料阀 A 打开\"}, {\"text\": \"EQ(Step_No,20)XIC(EStop_OK)OTE(Valve_B);\", \"comment\": \"步 20 输出：进料阀 B 打开\"}, {\"text\": \"EQ(Step_No,30)XIC(EStop_OK)OTE(Motor_Mixer);\", \"comment\": \"步 30 输出：搅拌电机运行\"}, {\"text\": \"EQ(Step_No,40)XIC(EStop_OK)OTE(Valve_Drain);\", \"comment\": \"步 40 输出：排料阀打开\"}]"
+    }
+  }
+]

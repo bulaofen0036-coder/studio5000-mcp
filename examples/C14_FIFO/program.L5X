@@ -1,0 +1,292 @@
+﻿<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<RSLogix5000Content SchemaRevision="1.0" SoftwareRevision="37.00" TargetName="C14_FIFO" TargetType="Program" ContainsContext="true" ExportDate="Tue Dec 08 00:20:12 2026" ExportOptions="References NoRawData L5KData DecoratedData Context ProductDefinedTypes IOTags Dependencies ForceProtectedEncoding AllProjDocTrans">
+<Controller Use="Context" Name="AbCases">
+<DataTypes Use="Context">
+<DataType Name="BOOL" Family="NoFamily" Class="ProductDefined"/>
+<DataType Name="CONTROL" Family="NoFamily" Class="ProductDefined">
+<Members>
+<Member Name="Control" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="true" ExternalAccess="Read/Write"/>
+<Member Name="LEN" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write"/>
+<Member Name="POS" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write"/>
+<Member Name="EN" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="Control" BitNumber="31" ExternalAccess="Read/Write"/>
+<Member Name="EU" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="Control" BitNumber="30" ExternalAccess="Read/Write"/>
+<Member Name="DN" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="Control" BitNumber="29" ExternalAccess="Read/Write"/>
+<Member Name="EM" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="Control" BitNumber="28" ExternalAccess="Read/Write"/>
+<Member Name="ER" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="Control" BitNumber="27" ExternalAccess="Read/Write"/>
+<Member Name="UL" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="Control" BitNumber="26" ExternalAccess="Read/Write"/>
+<Member Name="IN" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="Control" BitNumber="25" ExternalAccess="Read/Write"/>
+<Member Name="FD" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="Control" BitNumber="24" ExternalAccess="Read/Write"/>
+</Members>
+</DataType>
+<DataType Name="DINT" Family="NoFamily" Class="ProductDefined"/>
+</DataTypes>
+<Programs Use="Context">
+<Program Use="Target" Name="C14_FIFO" TestEdits="false" MainRoutineName="MainRoutine" Disabled="false" UseAsFolder="false">
+<Description>
+<![CDATA[C14: FFL/FFU 先进先出队列（工件编号入队/出队）+ COP 数组快照拷贝]]>
+</Description>
+<Tags>
+<Tag Name="Clear_PB" TagType="Base" DataType="BOOL" Radix="Decimal" Constant="false" ExternalAccess="Read/Write" OpcUaAccess="None">
+<Description>
+<![CDATA[清空队列命令（上升沿）]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[0]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="BOOL" Radix="Decimal" Value="0"/>
+</Data>
+</Tag>
+<Tag Name="FIFO_Ctl" TagType="Base" DataType="CONTROL" Constant="false" ExternalAccess="Read/Write" OpcUaAccess="None">
+<Description>
+<![CDATA[FFL/FFU 共用控制结构]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[[0,8,0]]]>
+</Data>
+<Data Format="Decorated">
+<Structure DataType="CONTROL">
+<DataValueMember Name="LEN" DataType="DINT" Radix="Decimal" Value="8"/>
+<DataValueMember Name="POS" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="EN" DataType="BOOL" Value="0"/>
+<DataValueMember Name="EU" DataType="BOOL" Value="0"/>
+<DataValueMember Name="DN" DataType="BOOL" Value="0"/>
+<DataValueMember Name="EM" DataType="BOOL" Value="0"/>
+<DataValueMember Name="ER" DataType="BOOL" Value="0"/>
+<DataValueMember Name="UL" DataType="BOOL" Value="0"/>
+<DataValueMember Name="IN" DataType="BOOL" Value="0"/>
+<DataValueMember Name="FD" DataType="BOOL" Value="0"/>
+</Structure>
+</Data>
+</Tag>
+<Tag Name="FIFO_Queue" TagType="Base" DataType="DINT" Dimensions="8" Radix="Decimal" Constant="false" ExternalAccess="Read/Write" OpcUaAccess="None">
+<Description>
+<![CDATA[FIFO 工件编号队列数组（容量 8）]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[[0,0,0,0,0,0,0,0]]]>
+</Data>
+<Data Format="Decorated">
+<Array DataType="DINT" Dimensions="8" Radix="Decimal">
+<Element Index="[0]" Value="0"/>
+<Element Index="[1]" Value="0"/>
+<Element Index="[2]" Value="0"/>
+<Element Index="[3]" Value="0"/>
+<Element Index="[4]" Value="0"/>
+<Element Index="[5]" Value="0"/>
+<Element Index="[6]" Value="0"/>
+<Element Index="[7]" Value="0"/>
+</Array>
+</Data>
+</Tag>
+<Tag Name="Load_PB" TagType="Base" DataType="BOOL" Radix="Decimal" Constant="false" ExternalAccess="Read/Write" OpcUaAccess="None">
+<Description>
+<![CDATA[入队触发命令（上升沿）]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[0]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="BOOL" Radix="Decimal" Value="0"/>
+</Data>
+</Tag>
+<Tag Name="ONS_Clear" TagType="Base" DataType="BOOL" Radix="Decimal" Constant="false" ExternalAccess="Read/Write" OpcUaAccess="None">
+<Description>
+<![CDATA[清空上升沿存储位]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[0]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="BOOL" Radix="Decimal" Value="0"/>
+</Data>
+</Tag>
+<Tag Name="ONS_Load" TagType="Base" DataType="BOOL" Radix="Decimal" Constant="false" ExternalAccess="Read/Write" OpcUaAccess="None">
+<Description>
+<![CDATA[入队上升沿存储位]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[0]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="BOOL" Radix="Decimal" Value="0"/>
+</Data>
+</Tag>
+<Tag Name="ONS_Snap" TagType="Base" DataType="BOOL" Radix="Decimal" Constant="false" ExternalAccess="Read/Write" OpcUaAccess="None">
+<Description>
+<![CDATA[快照拷贝上升沿存储位]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[0]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="BOOL" Radix="Decimal" Value="0"/>
+</Data>
+</Tag>
+<Tag Name="ONS_Unload" TagType="Base" DataType="BOOL" Radix="Decimal" Constant="false" ExternalAccess="Read/Write" OpcUaAccess="None">
+<Description>
+<![CDATA[出队上升沿存储位]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[0]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="BOOL" Radix="Decimal" Value="0"/>
+</Data>
+</Tag>
+<Tag Name="Part_ID_In" TagType="Base" DataType="DINT" Radix="Decimal" Constant="false" ExternalAccess="Read/Write" OpcUaAccess="None">
+<Description>
+<![CDATA[待入队工件编号]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[0]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="DINT" Radix="Decimal" Value="0"/>
+</Data>
+</Tag>
+<Tag Name="Part_ID_Out" TagType="Base" DataType="DINT" Radix="Decimal" Constant="false" ExternalAccess="Read/Write" OpcUaAccess="None">
+<Description>
+<![CDATA[最近一次出队的工件编号]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[0]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="DINT" Radix="Decimal" Value="0"/>
+</Data>
+</Tag>
+<Tag Name="Queue_Count" TagType="Base" DataType="DINT" Radix="Decimal" Constant="false" ExternalAccess="Read/Write" OpcUaAccess="None">
+<Description>
+<![CDATA[当前队列长度（FIFO_Ctl.POS）]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[0]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="DINT" Radix="Decimal" Value="0"/>
+</Data>
+</Tag>
+<Tag Name="Queue_Empty" TagType="Base" DataType="BOOL" Radix="Decimal" Constant="false" ExternalAccess="Read/Write" OpcUaAccess="None">
+<Description>
+<![CDATA[队列空标志（FIFO_Ctl.EM）]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[0]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="BOOL" Radix="Decimal" Value="0"/>
+</Data>
+</Tag>
+<Tag Name="Queue_Full" TagType="Base" DataType="BOOL" Radix="Decimal" Constant="false" ExternalAccess="Read/Write" OpcUaAccess="None">
+<Description>
+<![CDATA[队列满标志（FIFO_Ctl.DN）]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[0]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="BOOL" Radix="Decimal" Value="0"/>
+</Data>
+</Tag>
+<Tag Name="Queue_Snapshot" TagType="Base" DataType="DINT" Dimensions="8" Radix="Decimal" Constant="false" ExternalAccess="Read/Write" OpcUaAccess="None">
+<Description>
+<![CDATA[COP 拷贝的队列快照备份数组（容量 8）]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[[0,0,0,0,0,0,0,0]]]>
+</Data>
+<Data Format="Decorated">
+<Array DataType="DINT" Dimensions="8" Radix="Decimal">
+<Element Index="[0]" Value="0"/>
+<Element Index="[1]" Value="0"/>
+<Element Index="[2]" Value="0"/>
+<Element Index="[3]" Value="0"/>
+<Element Index="[4]" Value="0"/>
+<Element Index="[5]" Value="0"/>
+<Element Index="[6]" Value="0"/>
+<Element Index="[7]" Value="0"/>
+</Array>
+</Data>
+</Tag>
+<Tag Name="Snapshot_PB" TagType="Base" DataType="BOOL" Radix="Decimal" Constant="false" ExternalAccess="Read/Write" OpcUaAccess="None">
+<Description>
+<![CDATA[队列快照拷贝命令（上升沿）]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[0]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="BOOL" Radix="Decimal" Value="0"/>
+</Data>
+</Tag>
+<Tag Name="Unload_PB" TagType="Base" DataType="BOOL" Radix="Decimal" Constant="false" ExternalAccess="Read/Write" OpcUaAccess="None">
+<Description>
+<![CDATA[出队触发命令（上升沿）]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[0]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="BOOL" Radix="Decimal" Value="0"/>
+</Data>
+</Tag>
+</Tags>
+<Routines>
+<Routine Name="MainRoutine" Type="RLL">
+<RLLContent>
+<Rung Number="0" Type="N">
+<Comment>
+<![CDATA[首扫描清空 FIFO 控制字、队列与快照数组]]>
+</Comment>
+<Text>
+<![CDATA[XIC(S:FS)[RES(FIFO_Ctl) ,FLL(0,FIFO_Queue[0],8) ,FLL(0,Queue_Snapshot[0],8) ,MOVE(0,Part_ID_Out) ];]]>
+</Text>
+</Rung>
+<Rung Number="1" Type="N">
+<Comment>
+<![CDATA[上升沿触发且队列未满时将工件编号入队]]>
+</Comment>
+<Text>
+<![CDATA[XIC(Load_PB)ONS(ONS_Load)XIO(FIFO_Ctl.DN)FFL(Part_ID_In,FIFO_Queue[0],FIFO_Ctl,?,?);]]>
+</Text>
+</Rung>
+<Rung Number="2" Type="N">
+<Comment>
+<![CDATA[上升沿触发且队列非空时将队首工件编号出队]]>
+</Comment>
+<Text>
+<![CDATA[XIC(Unload_PB)ONS(ONS_Unload)XIO(FIFO_Ctl.EM)FFU(FIFO_Queue[0],Part_ID_Out,FIFO_Ctl,?,?);]]>
+</Text>
+</Rung>
+<Rung Number="3" Type="N">
+<Comment>
+<![CDATA[上升沿触发用 COP 将整个队列拷贝至快照数组]]>
+</Comment>
+<Text>
+<![CDATA[XIC(Snapshot_PB)ONS(ONS_Snap)COP(FIFO_Queue[0],Queue_Snapshot[0],8);]]>
+</Text>
+</Rung>
+<Rung Number="4" Type="N">
+<Comment>
+<![CDATA[手动清空队列与控制结构]]>
+</Comment>
+<Text>
+<![CDATA[XIC(Clear_PB)ONS(ONS_Clear)[RES(FIFO_Ctl) ,FLL(0,FIFO_Queue[0],8) ,MOVE(0,Part_ID_Out) ];]]>
+</Text>
+</Rung>
+<Rung Number="5" Type="N">
+<Comment>
+<![CDATA[输出队列当前数量、满与空状态标志]]>
+</Comment>
+<Text>
+<![CDATA[[MOVE(FIFO_Ctl.POS,Queue_Count) ,XIC(FIFO_Ctl.DN) OTE(Queue_Full) ,XIC(FIFO_Ctl.EM) OTE(Queue_Empty) ];]]>
+</Text>
+</Rung>
+</RLLContent>
+</Routine>
+</Routines>
+</Program>
+</Programs>
+</Controller>
+</RSLogix5000Content>

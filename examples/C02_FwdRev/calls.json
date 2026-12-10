@@ -1,0 +1,28 @@
+[
+  {
+    "tool": "CreateProgram",
+    "args": {
+      "name": "C02_FwdRev",
+      "task": "MainTask",
+      "mainRoutine": "MainRoutine",
+      "mainRoutineType": "RLL",
+      "description": "C02: 正反转互锁 + 前后限位 + 换向延时"
+    }
+  },
+  {
+    "tool": "CreateTags",
+    "args": {
+      "program": "C02_FwdRev",
+      "tags": "[{\"name\": \"Cmd_Fwd\", \"dataType\": \"BOOL\", \"value\": \"0\", \"description\": \"正转启动命令\"}, {\"name\": \"Cmd_Rev\", \"dataType\": \"BOOL\", \"value\": \"0\", \"description\": \"反转启动命令\"}, {\"name\": \"Stop_NC\", \"dataType\": \"BOOL\", \"value\": \"1\", \"description\": \"停止按钮（常闭，1=正常）\"}, {\"name\": \"EStop_OK\", \"dataType\": \"BOOL\", \"value\": \"1\", \"description\": \"急停正常（1=正常）\"}, {\"name\": \"Limit_Fwd\", \"dataType\": \"BOOL\", \"value\": \"0\", \"description\": \"前限位（1=到限位）\"}, {\"name\": \"Limit_Rev\", \"dataType\": \"BOOL\", \"value\": \"0\", \"description\": \"后限位（1=到限位）\"}, {\"name\": \"Dir_Change_Dly_Ms\", \"dataType\": \"DINT\", \"value\": \"1000\", \"description\": \"换向延时设定值(ms)\"}, {\"name\": \"Out_Fwd\", \"dataType\": \"BOOL\", \"value\": \"0\", \"description\": \"正转接触器输出\"}, {\"name\": \"Out_Rev\", \"dataType\": \"BOOL\", \"value\": \"0\", \"description\": \"反转接触器输出\"}, {\"name\": \"Wait_Fwd_Dly\", \"dataType\": \"BOOL\", \"value\": \"0\", \"description\": \"等待反转停后允许正转延时\"}, {\"name\": \"Wait_Rev_Dly\", \"dataType\": \"BOOL\", \"value\": \"0\", \"description\": \"等待正转停后允许反转延时\"}, {\"name\": \"T_FwdToRev\", \"dataType\": \"TIMER\", \"description\": \"正转→反转换向延时定时器\"}, {\"name\": \"T_RevToFwd\", \"dataType\": \"TIMER\", \"description\": \"反转→正转换向延时定时器\"}]"
+    }
+  },
+  {
+    "tool": "WriteRungs",
+    "args": {
+      "program": "C02_FwdRev",
+      "routine": "MainRoutine",
+      "mode": "append",
+      "rungs": "[{\"text\": \"XIC(S:FS)OTU(Out_Fwd)OTU(Out_Rev)OTU(Wait_Fwd_Dly)OTU(Wait_Rev_Dly);\", \"comment\": \"首扫描清零输出和换向等待标志\"}, {\"text\": \"GT(Dir_Change_Dly_Ms,0)[MOVE(Dir_Change_Dly_Ms,T_FwdToRev.PRE),MOVE(Dir_Change_Dly_Ms,T_RevToFwd.PRE)];\", \"comment\": \"同步换向延时预设值\"}, {\"text\": \"XIC(Out_Fwd)OTL(Wait_Rev_Dly);\", \"comment\": \"正转运行后置位反转换向等待标志\"}, {\"text\": \"XIC(Out_Rev)OTL(Wait_Fwd_Dly);\", \"comment\": \"反转运行后置位正转换向等待标志\"}, {\"text\": \"XIC(Wait_Rev_Dly)XIO(Out_Fwd)TON(T_FwdToRev,1000,0);\", \"comment\": \"正转停止后开始换向延时计时\"}, {\"text\": \"XIC(T_FwdToRev.DN)OTU(Wait_Rev_Dly);\", \"comment\": \"正→反延时计满，允许反转\"}, {\"text\": \"XIC(Wait_Fwd_Dly)XIO(Out_Rev)TON(T_RevToFwd,1000,0);\", \"comment\": \"反转停止后开始换向延时计时\"}, {\"text\": \"XIC(T_RevToFwd.DN)OTU(Wait_Fwd_Dly);\", \"comment\": \"反→正延时计满，允许正转\"}, {\"text\": \"[XIC(Cmd_Fwd),XIC(Out_Fwd)]XIO(Cmd_Rev)XIO(Out_Rev)XIO(Wait_Fwd_Dly)XIO(Limit_Fwd)XIC(Stop_NC)XIC(EStop_OK)OTE(Out_Fwd);\", \"comment\": \"正转主回路（互锁反转、前限位、换向延时、停止与急停）\"}, {\"text\": \"[XIC(Cmd_Rev),XIC(Out_Rev)]XIO(Cmd_Fwd)XIO(Out_Fwd)XIO(Wait_Rev_Dly)XIO(Limit_Rev)XIC(Stop_NC)XIC(EStop_OK)OTE(Out_Rev);\", \"comment\": \"反转主回路（互锁正转、后限位、换向延时、停止与急停）\"}]"
+    }
+  }
+]

@@ -1,0 +1,38 @@
+[
+  {
+    "tool": "CreateAoi",
+    "args": {
+      "name": "AOI_Valve",
+      "description": "标准开关阀控制 AOI：手自动切换、开/关到位反馈、动作超时与双限位异常故障锁存",
+      "parameters": "[{\"name\": \"AutoMode\", \"dataType\": \"BOOL\", \"usage\": \"Input\", \"required\": true, \"visible\": true, \"description\": \"自动模式（1=自动，0=手动）\"}, {\"name\": \"AutoOpenCmd\", \"dataType\": \"BOOL\", \"usage\": \"Input\", \"required\": true, \"visible\": true, \"description\": \"自动开阀命令\"}, {\"name\": \"ManOpenCmd\", \"dataType\": \"BOOL\", \"usage\": \"Input\", \"required\": true, \"visible\": true, \"description\": \"手动开阀命令\"}, {\"name\": \"FbOpened\", \"dataType\": \"BOOL\", \"usage\": \"Input\", \"required\": true, \"visible\": true, \"description\": \"开到位限位反馈\"}, {\"name\": \"FbClosed\", \"dataType\": \"BOOL\", \"usage\": \"Input\", \"required\": true, \"visible\": true, \"description\": \"关到位限位反馈\"}, {\"name\": \"ResetFault\", \"dataType\": \"BOOL\", \"usage\": \"Input\", \"required\": true, \"visible\": true, \"description\": \"故障复位\"}, {\"name\": \"TimeoutMs\", \"dataType\": \"DINT\", \"usage\": \"Input\", \"required\": true, \"visible\": true, \"defaultData\": 5000, \"description\": \"动作超时时间(ms)\"}, {\"name\": \"OutOpen\", \"dataType\": \"BOOL\", \"usage\": \"Output\", \"required\": true, \"visible\": true, \"description\": \"开阀输出\"}, {\"name\": \"IsOpened\", \"dataType\": \"BOOL\", \"usage\": \"Output\", \"required\": true, \"visible\": true, \"description\": \"开到位状态\"}, {\"name\": \"IsClosed\", \"dataType\": \"BOOL\", \"usage\": \"Output\", \"required\": true, \"visible\": true, \"description\": \"关到位状态\"}, {\"name\": \"FaultTimeout\", \"dataType\": \"BOOL\", \"usage\": \"Output\", \"required\": true, \"visible\": true, \"description\": \"超时/反馈异常故障锁存\"}]",
+      "localTags": "[{\"name\": \"CmdEffective\", \"dataType\": \"BOOL\", \"description\": \"有效开阀命令\"}, {\"name\": \"T_OpenTimeout\", \"dataType\": \"TIMER\", \"defaultData\": {\"PRE\": 5000}, \"description\": \"开阀超时定时器\"}, {\"name\": \"T_CloseTimeout\", \"dataType\": \"TIMER\", \"defaultData\": {\"PRE\": 5000}, \"description\": \"关阀超时定时器\"}]",
+      "routines": "[{\"name\": \"Prescan\", \"type\": \"RLL\", \"rungs\": [{\"text\": \"OTU(OutOpen)OTU(FaultTimeout);\", \"comment\": \"首扫描清零输出和故障锁存\"}]}, {\"name\": \"Logic\", \"type\": \"RLL\", \"rungs\": [{\"text\": \"XIC(ResetFault)OTU(FaultTimeout);\", \"comment\": \"故障复位\"}, {\"text\": \"[XIC(AutoMode)XIC(AutoOpenCmd),XIO(AutoMode)XIC(ManOpenCmd)]XIO(FaultTimeout)OTE(CmdEffective);\", \"comment\": \"手自动模式选择有效开阀命令\"}, {\"text\": \"XIC(CmdEffective)XIO(FaultTimeout)OTE(OutOpen);\", \"comment\": \"无故障时输出开阀线圈\"}, {\"text\": \"XIC(FbOpened)XIO(FbClosed)OTE(IsOpened);\", \"comment\": \"开到位状态（互斥判别）\"}, {\"text\": \"XIC(FbClosed)XIO(FbOpened)OTE(IsClosed);\", \"comment\": \"关到位状态（互斥判别）\"}, {\"text\": \"GT(TimeoutMs,0)[MOVE(TimeoutMs,T_OpenTimeout.PRE),MOVE(TimeoutMs,T_CloseTimeout.PRE)];\", \"comment\": \"同步超时预设值\"}, {\"text\": \"XIC(OutOpen)XIO(FbOpened)XIO(FaultTimeout)TON(T_OpenTimeout,5000,0);\", \"comment\": \"开阀动作超时计时\"}, {\"text\": \"XIO(OutOpen)XIO(FbClosed)XIO(FaultTimeout)TON(T_CloseTimeout,5000,0);\", \"comment\": \"关阀动作超时计时\"}, {\"text\": \"[XIC(T_OpenTimeout.DN),XIC(T_CloseTimeout.DN),XIC(FbOpened)XIC(FbClosed)]OTL(FaultTimeout);\", \"comment\": \"开/关超时或双限位同时为1时锁存故障\"}]}]"
+    }
+  },
+  {
+    "tool": "CreateProgram",
+    "args": {
+      "name": "C06_ValveAOI",
+      "task": "MainTask",
+      "mainRoutine": "MainRoutine",
+      "mainRoutineType": "RLL",
+      "description": "C06: 阀门 AOI 调用（开/关命令、到位反馈、超时与双限位故障、手自动切换）"
+    }
+  },
+  {
+    "tool": "CreateTags",
+    "args": {
+      "program": "C06_ValveAOI",
+      "tags": "[{\"name\": \"Valve_Inlet\", \"dataType\": \"AOI_Valve\", \"description\": \"进料阀 AOI 实例\"}, {\"name\": \"V1_AutoMode\", \"dataType\": \"BOOL\", \"value\": \"1\", \"description\": \"自动模式（1=自动，0=手动）\"}, {\"name\": \"V1_AutoOpenCmd\", \"dataType\": \"BOOL\", \"value\": \"0\", \"description\": \"自动开阀命令\"}, {\"name\": \"V1_ManOpenCmd\", \"dataType\": \"BOOL\", \"value\": \"0\", \"description\": \"手动开阀命令\"}, {\"name\": \"V1_FbOpened\", \"dataType\": \"BOOL\", \"value\": \"0\", \"description\": \"开到位限位反馈\"}, {\"name\": \"V1_FbClosed\", \"dataType\": \"BOOL\", \"value\": \"1\", \"description\": \"关到位限位反馈\"}, {\"name\": \"V1_ResetFault\", \"dataType\": \"BOOL\", \"value\": \"0\", \"description\": \"故障复位\"}, {\"name\": \"V1_TimeoutMs\", \"dataType\": \"DINT\", \"value\": \"3000\", \"description\": \"动作超时时间(ms)\"}, {\"name\": \"V1_OutOpen\", \"dataType\": \"BOOL\", \"value\": \"0\", \"description\": \"开阀线圈输出\"}, {\"name\": \"V1_IsOpened\", \"dataType\": \"BOOL\", \"value\": \"0\", \"description\": \"已开到位状态\"}, {\"name\": \"V1_IsClosed\", \"dataType\": \"BOOL\", \"value\": \"0\", \"description\": \"已关到位状态\"}, {\"name\": \"V1_Fault\", \"dataType\": \"BOOL\", \"value\": \"0\", \"description\": \"超时/反馈异常故障\"}]"
+    }
+  },
+  {
+    "tool": "WriteRungs",
+    "args": {
+      "program": "C06_ValveAOI",
+      "routine": "MainRoutine",
+      "mode": "append",
+      "rungs": "[{\"text\": \"AOI_Valve(Valve_Inlet,V1_AutoMode,V1_AutoOpenCmd,V1_ManOpenCmd,V1_FbOpened,V1_FbClosed,V1_ResetFault,V1_TimeoutMs,V1_OutOpen,V1_IsOpened,V1_IsClosed,V1_Fault);\", \"comment\": \"调用标准阀门 AOI 控制进料阀\"}]"
+    }
+  }
+]

@@ -1,0 +1,269 @@
+﻿<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<RSLogix5000Content SchemaRevision="1.0" SoftwareRevision="37.00" TargetName="C02_FwdRev" TargetType="Program" ContainsContext="true" ExportDate="Tue Dec 08 00:19:57 2026" ExportOptions="References NoRawData L5KData DecoratedData Context ProductDefinedTypes IOTags Dependencies ForceProtectedEncoding AllProjDocTrans">
+<Controller Use="Context" Name="AbCases">
+<DataTypes Use="Context">
+<DataType Name="BOOL" Family="NoFamily" Class="ProductDefined"/>
+<DataType Name="DINT" Family="NoFamily" Class="ProductDefined"/>
+<DataType Name="TIMER" Family="NoFamily" Class="ProductDefined">
+<Members>
+<Member Name="Control" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="true" ExternalAccess="Read/Write"/>
+<Member Name="PRE" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write"/>
+<Member Name="ACC" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write"/>
+<Member Name="EN" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="Control" BitNumber="31" ExternalAccess="Read/Write"/>
+<Member Name="TT" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="Control" BitNumber="30" ExternalAccess="Read/Write"/>
+<Member Name="DN" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="Control" BitNumber="29" ExternalAccess="Read/Write"/>
+</Members>
+</DataType>
+</DataTypes>
+<Programs Use="Context">
+<Program Use="Target" Name="C02_FwdRev" TestEdits="false" MainRoutineName="MainRoutine" Disabled="false" UseAsFolder="false">
+<Description>
+<![CDATA[C02: 正反转互锁 + 前后限位 + 换向延时]]>
+</Description>
+<Tags>
+<Tag Name="Cmd_Fwd" TagType="Base" DataType="BOOL" Radix="Decimal" Constant="false" ExternalAccess="Read/Write" OpcUaAccess="None">
+<Description>
+<![CDATA[正转启动命令]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[0]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="BOOL" Radix="Decimal" Value="0"/>
+</Data>
+</Tag>
+<Tag Name="Cmd_Rev" TagType="Base" DataType="BOOL" Radix="Decimal" Constant="false" ExternalAccess="Read/Write" OpcUaAccess="None">
+<Description>
+<![CDATA[反转启动命令]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[0]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="BOOL" Radix="Decimal" Value="0"/>
+</Data>
+</Tag>
+<Tag Name="Dir_Change_Dly_Ms" TagType="Base" DataType="DINT" Radix="Decimal" Constant="false" ExternalAccess="Read/Write" OpcUaAccess="None">
+<Description>
+<![CDATA[换向延时设定值(ms)]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[1000]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="DINT" Radix="Decimal" Value="1000"/>
+</Data>
+</Tag>
+<Tag Name="EStop_OK" TagType="Base" DataType="BOOL" Radix="Decimal" Constant="false" ExternalAccess="Read/Write" OpcUaAccess="None">
+<Description>
+<![CDATA[急停正常（1=正常）]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[1]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="BOOL" Radix="Decimal" Value="1"/>
+</Data>
+</Tag>
+<Tag Name="Limit_Fwd" TagType="Base" DataType="BOOL" Radix="Decimal" Constant="false" ExternalAccess="Read/Write" OpcUaAccess="None">
+<Description>
+<![CDATA[前限位（1=到限位）]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[0]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="BOOL" Radix="Decimal" Value="0"/>
+</Data>
+</Tag>
+<Tag Name="Limit_Rev" TagType="Base" DataType="BOOL" Radix="Decimal" Constant="false" ExternalAccess="Read/Write" OpcUaAccess="None">
+<Description>
+<![CDATA[后限位（1=到限位）]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[0]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="BOOL" Radix="Decimal" Value="0"/>
+</Data>
+</Tag>
+<Tag Name="Out_Fwd" TagType="Base" DataType="BOOL" Radix="Decimal" Constant="false" ExternalAccess="Read/Write" OpcUaAccess="None">
+<Description>
+<![CDATA[正转接触器输出]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[0]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="BOOL" Radix="Decimal" Value="0"/>
+</Data>
+</Tag>
+<Tag Name="Out_Rev" TagType="Base" DataType="BOOL" Radix="Decimal" Constant="false" ExternalAccess="Read/Write" OpcUaAccess="None">
+<Description>
+<![CDATA[反转接触器输出]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[0]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="BOOL" Radix="Decimal" Value="0"/>
+</Data>
+</Tag>
+<Tag Name="Stop_NC" TagType="Base" DataType="BOOL" Radix="Decimal" Constant="false" ExternalAccess="Read/Write" OpcUaAccess="None">
+<Description>
+<![CDATA[停止按钮（常闭，1=正常）]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[1]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="BOOL" Radix="Decimal" Value="1"/>
+</Data>
+</Tag>
+<Tag Name="T_FwdToRev" TagType="Base" DataType="TIMER" Constant="false" ExternalAccess="Read/Write" OpcUaAccess="None">
+<Description>
+<![CDATA[正转→反转换向延时定时器]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[[0,1000,0]]]>
+</Data>
+<Data Format="Decorated">
+<Structure DataType="TIMER">
+<DataValueMember Name="PRE" DataType="DINT" Radix="Decimal" Value="1000"/>
+<DataValueMember Name="ACC" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="EN" DataType="BOOL" Value="0"/>
+<DataValueMember Name="TT" DataType="BOOL" Value="0"/>
+<DataValueMember Name="DN" DataType="BOOL" Value="0"/>
+</Structure>
+</Data>
+</Tag>
+<Tag Name="T_RevToFwd" TagType="Base" DataType="TIMER" Constant="false" ExternalAccess="Read/Write" OpcUaAccess="None">
+<Description>
+<![CDATA[反转→正转换向延时定时器]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[[0,1000,0]]]>
+</Data>
+<Data Format="Decorated">
+<Structure DataType="TIMER">
+<DataValueMember Name="PRE" DataType="DINT" Radix="Decimal" Value="1000"/>
+<DataValueMember Name="ACC" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="EN" DataType="BOOL" Value="0"/>
+<DataValueMember Name="TT" DataType="BOOL" Value="0"/>
+<DataValueMember Name="DN" DataType="BOOL" Value="0"/>
+</Structure>
+</Data>
+</Tag>
+<Tag Name="Wait_Fwd_Dly" TagType="Base" DataType="BOOL" Radix="Decimal" Constant="false" ExternalAccess="Read/Write" OpcUaAccess="None">
+<Description>
+<![CDATA[等待反转停后允许正转延时]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[0]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="BOOL" Radix="Decimal" Value="0"/>
+</Data>
+</Tag>
+<Tag Name="Wait_Rev_Dly" TagType="Base" DataType="BOOL" Radix="Decimal" Constant="false" ExternalAccess="Read/Write" OpcUaAccess="None">
+<Description>
+<![CDATA[等待正转停后允许反转延时]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[0]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="BOOL" Radix="Decimal" Value="0"/>
+</Data>
+</Tag>
+</Tags>
+<Routines>
+<Routine Name="MainRoutine" Type="RLL">
+<RLLContent>
+<Rung Number="0" Type="N">
+<Comment>
+<![CDATA[首扫描清零输出和换向等待标志]]>
+</Comment>
+<Text>
+<![CDATA[XIC(S:FS)OTU(Out_Fwd)OTU(Out_Rev)OTU(Wait_Fwd_Dly)OTU(Wait_Rev_Dly);]]>
+</Text>
+</Rung>
+<Rung Number="1" Type="N">
+<Comment>
+<![CDATA[同步换向延时预设值]]>
+</Comment>
+<Text>
+<![CDATA[GT(Dir_Change_Dly_Ms,0)[MOVE(Dir_Change_Dly_Ms,T_FwdToRev.PRE) ,MOVE(Dir_Change_Dly_Ms,T_RevToFwd.PRE) ];]]>
+</Text>
+</Rung>
+<Rung Number="2" Type="N">
+<Comment>
+<![CDATA[正转运行后置位反转换向等待标志]]>
+</Comment>
+<Text>
+<![CDATA[XIC(Out_Fwd)OTL(Wait_Rev_Dly);]]>
+</Text>
+</Rung>
+<Rung Number="3" Type="N">
+<Comment>
+<![CDATA[反转运行后置位正转换向等待标志]]>
+</Comment>
+<Text>
+<![CDATA[XIC(Out_Rev)OTL(Wait_Fwd_Dly);]]>
+</Text>
+</Rung>
+<Rung Number="4" Type="N">
+<Comment>
+<![CDATA[正转停止后开始换向延时计时]]>
+</Comment>
+<Text>
+<![CDATA[XIC(Wait_Rev_Dly)XIO(Out_Fwd)TON(T_FwdToRev,?,?);]]>
+</Text>
+</Rung>
+<Rung Number="5" Type="N">
+<Comment>
+<![CDATA[正→反延时计满，允许反转]]>
+</Comment>
+<Text>
+<![CDATA[XIC(T_FwdToRev.DN)OTU(Wait_Rev_Dly);]]>
+</Text>
+</Rung>
+<Rung Number="6" Type="N">
+<Comment>
+<![CDATA[反转停止后开始换向延时计时]]>
+</Comment>
+<Text>
+<![CDATA[XIC(Wait_Fwd_Dly)XIO(Out_Rev)TON(T_RevToFwd,?,?);]]>
+</Text>
+</Rung>
+<Rung Number="7" Type="N">
+<Comment>
+<![CDATA[反→正延时计满，允许正转]]>
+</Comment>
+<Text>
+<![CDATA[XIC(T_RevToFwd.DN)OTU(Wait_Fwd_Dly);]]>
+</Text>
+</Rung>
+<Rung Number="8" Type="N">
+<Comment>
+<![CDATA[正转主回路（互锁反转、前限位、换向延时、停止与急停）]]>
+</Comment>
+<Text>
+<![CDATA[[XIC(Cmd_Fwd) ,XIC(Out_Fwd) ]XIO(Cmd_Rev)XIO(Out_Rev)XIO(Wait_Fwd_Dly)XIO(Limit_Fwd)XIC(Stop_NC)XIC(EStop_OK)OTE(Out_Fwd);]]>
+</Text>
+</Rung>
+<Rung Number="9" Type="N">
+<Comment>
+<![CDATA[反转主回路（互锁正转、后限位、换向延时、停止与急停）]]>
+</Comment>
+<Text>
+<![CDATA[[XIC(Cmd_Rev) ,XIC(Out_Rev) ]XIO(Cmd_Fwd)XIO(Out_Fwd)XIO(Wait_Rev_Dly)XIO(Limit_Rev)XIC(Stop_NC)XIC(EStop_OK)OTE(Out_Rev);]]>
+</Text>
+</Rung>
+</RLLContent>
+</Routine>
+</Routines>
+</Program>
+</Programs>
+</Controller>
+</RSLogix5000Content>

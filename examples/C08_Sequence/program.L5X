@@ -1,0 +1,302 @@
+﻿<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<RSLogix5000Content SchemaRevision="1.0" SoftwareRevision="37.00" TargetName="C08_Sequence" TargetType="Program" ContainsContext="true" ExportDate="Tue Dec 08 00:20:11 2026" ExportOptions="References NoRawData L5KData DecoratedData Context ProductDefinedTypes IOTags Dependencies ForceProtectedEncoding AllProjDocTrans">
+<Controller Use="Context" Name="AbCases">
+<DataTypes Use="Context">
+<DataType Name="BOOL" Family="NoFamily" Class="ProductDefined"/>
+<DataType Name="DINT" Family="NoFamily" Class="ProductDefined"/>
+<DataType Name="REAL" Family="NoFamily" Class="ProductDefined"/>
+<DataType Name="TIMER" Family="NoFamily" Class="ProductDefined">
+<Members>
+<Member Name="Control" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="true" ExternalAccess="Read/Write"/>
+<Member Name="PRE" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write"/>
+<Member Name="ACC" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write"/>
+<Member Name="EN" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="Control" BitNumber="31" ExternalAccess="Read/Write"/>
+<Member Name="TT" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="Control" BitNumber="30" ExternalAccess="Read/Write"/>
+<Member Name="DN" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="Control" BitNumber="29" ExternalAccess="Read/Write"/>
+</Members>
+</DataType>
+</DataTypes>
+<Programs Use="Context">
+<Program Use="Target" Name="C08_Sequence" TestEdits="false" MainRoutineName="MainRoutine" Disabled="false" UseAsFolder="false">
+<Description>
+<![CDATA[C08: 混料罐顺序控制（进料A→进料B→搅拌定时→排料→回初始；急停复位到初始）]]>
+</Description>
+<Tags>
+<Tag Name="Batch_Done" TagType="Base" DataType="BOOL" Radix="Decimal" Constant="false" ExternalAccess="Read/Write" OpcUaAccess="None">
+<Description>
+<![CDATA[批次完成标志]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[0]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="BOOL" Radix="Decimal" Value="0"/>
+</Data>
+</Tag>
+<Tag Name="Empty_Level_m" TagType="Base" DataType="REAL" Radix="Float" Constant="false" ExternalAccess="Read/Write" OpcUaAccess="None">
+<Description>
+<![CDATA[排空判定液位(m)]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[1.00000000e-001]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="REAL" Radix="Float" Value="0.1"/>
+</Data>
+</Tag>
+<Tag Name="EStop_OK" TagType="Base" DataType="BOOL" Radix="Decimal" Constant="false" ExternalAccess="Read/Write" OpcUaAccess="None">
+<Description>
+<![CDATA[急停正常（0时急停复位到初始）]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[1]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="BOOL" Radix="Decimal" Value="1"/>
+</Data>
+</Tag>
+<Tag Name="Level_m" TagType="Base" DataType="REAL" Radix="Float" Constant="false" ExternalAccess="Read/Write" OpcUaAccess="None">
+<Description>
+<![CDATA[混料罐当前液位(m)]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[0.00000000e+000]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</Data>
+</Tag>
+<Tag Name="Mix_Time_Ms" TagType="Base" DataType="DINT" Radix="Decimal" Constant="false" ExternalAccess="Read/Write" OpcUaAccess="None">
+<Description>
+<![CDATA[搅拌定时设定(ms)]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[3000]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="DINT" Radix="Decimal" Value="3000"/>
+</Data>
+</Tag>
+<Tag Name="Motor_Mixer" TagType="Base" DataType="BOOL" Radix="Decimal" Constant="false" ExternalAccess="Read/Write" OpcUaAccess="None">
+<Description>
+<![CDATA[搅拌电机输出]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[0]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="BOOL" Radix="Decimal" Value="0"/>
+</Data>
+</Tag>
+<Tag Name="Start_PB" TagType="Base" DataType="BOOL" Radix="Decimal" Constant="false" ExternalAccess="Read/Write" OpcUaAccess="None">
+<Description>
+<![CDATA[启动批次按钮]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[0]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="BOOL" Radix="Decimal" Value="0"/>
+</Data>
+</Tag>
+<Tag Name="Step_No" TagType="Base" DataType="DINT" Radix="Decimal" Constant="false" ExternalAccess="Read/Write" OpcUaAccess="None">
+<Description>
+<![CDATA[当前状态步号（0=初始,10=进料A,20=进料B,30=搅拌,40=排料）]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[0]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="DINT" Radix="Decimal" Value="0"/>
+</Data>
+</Tag>
+<Tag Name="Stop_PB" TagType="Base" DataType="BOOL" Radix="Decimal" Constant="false" ExternalAccess="Read/Write" OpcUaAccess="None">
+<Description>
+<![CDATA[停止并回初始按钮]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[0]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="BOOL" Radix="Decimal" Value="0"/>
+</Data>
+</Tag>
+<Tag Name="Target_A_m" TagType="Base" DataType="REAL" Radix="Float" Constant="false" ExternalAccess="Read/Write" OpcUaAccess="None">
+<Description>
+<![CDATA[进料 A 目标液位(m)]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[1.50000000e+000]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="REAL" Radix="Float" Value="1.5"/>
+</Data>
+</Tag>
+<Tag Name="Target_B_m" TagType="Base" DataType="REAL" Radix="Float" Constant="false" ExternalAccess="Read/Write" OpcUaAccess="None">
+<Description>
+<![CDATA[进料 B 目标液位(m)]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[3.00000000e+000]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="REAL" Radix="Float" Value="3.0"/>
+</Data>
+</Tag>
+<Tag Name="T_Mix" TagType="Base" DataType="TIMER" Constant="false" ExternalAccess="Read/Write" OpcUaAccess="None">
+<Description>
+<![CDATA[搅拌阶段定时器]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[[0,3000,0]]]>
+</Data>
+<Data Format="Decorated">
+<Structure DataType="TIMER">
+<DataValueMember Name="PRE" DataType="DINT" Radix="Decimal" Value="3000"/>
+<DataValueMember Name="ACC" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="EN" DataType="BOOL" Value="0"/>
+<DataValueMember Name="TT" DataType="BOOL" Value="0"/>
+<DataValueMember Name="DN" DataType="BOOL" Value="0"/>
+</Structure>
+</Data>
+</Tag>
+<Tag Name="Valve_A" TagType="Base" DataType="BOOL" Radix="Decimal" Constant="false" ExternalAccess="Read/Write" OpcUaAccess="None">
+<Description>
+<![CDATA[进料阀 A 输出]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[0]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="BOOL" Radix="Decimal" Value="0"/>
+</Data>
+</Tag>
+<Tag Name="Valve_B" TagType="Base" DataType="BOOL" Radix="Decimal" Constant="false" ExternalAccess="Read/Write" OpcUaAccess="None">
+<Description>
+<![CDATA[进料阀 B 输出]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[0]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="BOOL" Radix="Decimal" Value="0"/>
+</Data>
+</Tag>
+<Tag Name="Valve_Drain" TagType="Base" DataType="BOOL" Radix="Decimal" Constant="false" ExternalAccess="Read/Write" OpcUaAccess="None">
+<Description>
+<![CDATA[排料阀输出]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[0]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="BOOL" Radix="Decimal" Value="0"/>
+</Data>
+</Tag>
+</Tags>
+<Routines>
+<Routine Name="MainRoutine" Type="RLL">
+<RLLContent>
+<Rung Number="0" Type="N">
+<Comment>
+<![CDATA[首扫描、急停或停止时无条件复位至初始步 0]]>
+</Comment>
+<Text>
+<![CDATA[[XIC(S:FS) ,XIO(EStop_OK) ,XIC(Stop_PB) ][MOVE(0,Step_No) ,RES(T_Mix) ,OTU(Batch_Done) ];]]>
+</Text>
+</Rung>
+<Rung Number="1" Type="N">
+<Comment>
+<![CDATA[同步搅拌时间预设值]]>
+</Comment>
+<Text>
+<![CDATA[GT(Mix_Time_Ms,0)MOVE(Mix_Time_Ms,T_Mix.PRE);]]>
+</Text>
+</Rung>
+<Rung Number="2" Type="N">
+<Comment>
+<![CDATA[步 0→10：启动进入进料 A 阶段]]>
+</Comment>
+<Text>
+<![CDATA[EQ(Step_No,0)XIC(EStop_OK)XIO(Stop_PB)XIC(Start_PB)[MOVE(10,Step_No) ,OTU(Batch_Done) ];]]>
+</Text>
+</Rung>
+<Rung Number="3" Type="N">
+<Comment>
+<![CDATA[步 10→20：进料 A 达到目标液位，转进料 B]]>
+</Comment>
+<Text>
+<![CDATA[EQ(Step_No,10)CMP(Level_m>=Target_A_m)MOVE(20,Step_No);]]>
+</Text>
+</Rung>
+<Rung Number="4" Type="N">
+<Comment>
+<![CDATA[步 20→30：进料 B 达到目标液位，转搅拌]]>
+</Comment>
+<Text>
+<![CDATA[EQ(Step_No,20)CMP(Level_m>=Target_B_m)MOVE(30,Step_No);]]>
+</Text>
+</Rung>
+<Rung Number="5" Type="N">
+<Comment>
+<![CDATA[步 30：搅拌定时]]>
+</Comment>
+<Text>
+<![CDATA[EQ(Step_No,30)XIC(EStop_OK)TON(T_Mix,?,?);]]>
+</Text>
+</Rung>
+<Rung Number="6" Type="N">
+<Comment>
+<![CDATA[步 30→40：搅拌时间到，转排料]]>
+</Comment>
+<Text>
+<![CDATA[EQ(Step_No,30)XIC(T_Mix.DN)MOVE(40,Step_No);]]>
+</Text>
+</Rung>
+<Rung Number="7" Type="N">
+<Comment>
+<![CDATA[步 40→0：排料排空，置位完成标志并回初始]]>
+</Comment>
+<Text>
+<![CDATA[EQ(Step_No,40)CMP(Level_m<=Empty_Level_m)[MOVE(0,Step_No) ,OTL(Batch_Done) ];]]>
+</Text>
+</Rung>
+<Rung Number="8" Type="N">
+<Comment>
+<![CDATA[步 10 输出：进料阀 A 打开]]>
+</Comment>
+<Text>
+<![CDATA[EQ(Step_No,10)XIC(EStop_OK)OTE(Valve_A);]]>
+</Text>
+</Rung>
+<Rung Number="9" Type="N">
+<Comment>
+<![CDATA[步 20 输出：进料阀 B 打开]]>
+</Comment>
+<Text>
+<![CDATA[EQ(Step_No,20)XIC(EStop_OK)OTE(Valve_B);]]>
+</Text>
+</Rung>
+<Rung Number="10" Type="N">
+<Comment>
+<![CDATA[步 30 输出：搅拌电机运行]]>
+</Comment>
+<Text>
+<![CDATA[EQ(Step_No,30)XIC(EStop_OK)OTE(Motor_Mixer);]]>
+</Text>
+</Rung>
+<Rung Number="11" Type="N">
+<Comment>
+<![CDATA[步 40 输出：排料阀打开]]>
+</Comment>
+<Text>
+<![CDATA[EQ(Step_No,40)XIC(EStop_OK)OTE(Valve_Drain);]]>
+</Text>
+</Rung>
+</RLLContent>
+</Routine>
+</Routines>
+</Program>
+</Programs>
+</Controller>
+</RSLogix5000Content>

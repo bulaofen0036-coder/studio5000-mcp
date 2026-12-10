@@ -1,0 +1,28 @@
+[
+  {
+    "tool": "CreateProgram",
+    "args": {
+      "name": "C14_FIFO",
+      "task": "MainTask",
+      "mainRoutine": "MainRoutine",
+      "mainRoutineType": "RLL",
+      "description": "C14: FFL/FFU 先进先出队列（工件编号入队/出队）+ COP 数组快照拷贝"
+    }
+  },
+  {
+    "tool": "CreateTags",
+    "args": {
+      "program": "C14_FIFO",
+      "tags": "[{\"name\": \"Part_ID_In\", \"dataType\": \"DINT\", \"value\": \"0\", \"description\": \"待入队工件编号\"}, {\"name\": \"Load_PB\", \"dataType\": \"BOOL\", \"value\": \"0\", \"description\": \"入队触发命令（上升沿）\"}, {\"name\": \"Unload_PB\", \"dataType\": \"BOOL\", \"value\": \"0\", \"description\": \"出队触发命令（上升沿）\"}, {\"name\": \"Snapshot_PB\", \"dataType\": \"BOOL\", \"value\": \"0\", \"description\": \"队列快照拷贝命令（上升沿）\"}, {\"name\": \"Clear_PB\", \"dataType\": \"BOOL\", \"value\": \"0\", \"description\": \"清空队列命令（上升沿）\"}, {\"name\": \"FIFO_Queue\", \"dataType\": \"DINT\", \"dimensions\": \"8\", \"description\": \"FIFO 工件编号队列数组（容量 8）\"}, {\"name\": \"Queue_Snapshot\", \"dataType\": \"DINT\", \"dimensions\": \"8\", \"description\": \"COP 拷贝的队列快照备份数组（容量 8）\"}, {\"name\": \"FIFO_Ctl\", \"dataType\": \"CONTROL\", \"description\": \"FFL/FFU 共用控制结构\"}, {\"name\": \"Part_ID_Out\", \"dataType\": \"DINT\", \"value\": \"0\", \"description\": \"最近一次出队的工件编号\"}, {\"name\": \"Queue_Count\", \"dataType\": \"DINT\", \"value\": \"0\", \"description\": \"当前队列长度（FIFO_Ctl.POS）\"}, {\"name\": \"Queue_Full\", \"dataType\": \"BOOL\", \"value\": \"0\", \"description\": \"队列满标志（FIFO_Ctl.DN）\"}, {\"name\": \"Queue_Empty\", \"dataType\": \"BOOL\", \"value\": \"0\", \"description\": \"队列空标志（FIFO_Ctl.EM）\"}, {\"name\": \"ONS_Load\", \"dataType\": \"BOOL\", \"value\": \"0\", \"description\": \"入队上升沿存储位\"}, {\"name\": \"ONS_Unload\", \"dataType\": \"BOOL\", \"value\": \"0\", \"description\": \"出队上升沿存储位\"}, {\"name\": \"ONS_Snap\", \"dataType\": \"BOOL\", \"value\": \"0\", \"description\": \"快照拷贝上升沿存储位\"}, {\"name\": \"ONS_Clear\", \"dataType\": \"BOOL\", \"value\": \"0\", \"description\": \"清空上升沿存储位\"}]"
+    }
+  },
+  {
+    "tool": "WriteRungs",
+    "args": {
+      "program": "C14_FIFO",
+      "routine": "MainRoutine",
+      "mode": "append",
+      "rungs": "[{\"text\": \"XIC(S:FS)[RES(FIFO_Ctl),FLL(0,FIFO_Queue[0],8),FLL(0,Queue_Snapshot[0],8),MOVE(0,Part_ID_Out)];\", \"comment\": \"首扫描清空 FIFO 控制字、队列与快照数组\"}, {\"text\": \"XIC(Load_PB)ONS(ONS_Load)XIO(FIFO_Ctl.DN)FFL(Part_ID_In,FIFO_Queue[0],FIFO_Ctl,8,0);\", \"comment\": \"上升沿触发且队列未满时将工件编号入队\"}, {\"text\": \"XIC(Unload_PB)ONS(ONS_Unload)XIO(FIFO_Ctl.EM)FFU(FIFO_Queue[0],Part_ID_Out,FIFO_Ctl,8,0);\", \"comment\": \"上升沿触发且队列非空时将队首工件编号出队\"}, {\"text\": \"XIC(Snapshot_PB)ONS(ONS_Snap)COP(FIFO_Queue[0],Queue_Snapshot[0],8);\", \"comment\": \"上升沿触发用 COP 将整个队列拷贝至快照数组\"}, {\"text\": \"XIC(Clear_PB)ONS(ONS_Clear)[RES(FIFO_Ctl),FLL(0,FIFO_Queue[0],8),MOVE(0,Part_ID_Out)];\", \"comment\": \"手动清空队列与控制结构\"}, {\"text\": \"[MOVE(FIFO_Ctl.POS,Queue_Count),XIC(FIFO_Ctl.DN)OTE(Queue_Full),XIC(FIFO_Ctl.EM)OTE(Queue_Empty)];\", \"comment\": \"输出队列当前数量、满与空状态标志\"}]"
+    }
+  }
+]

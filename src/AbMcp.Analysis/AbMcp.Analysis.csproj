@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- 纯离线 L5X 读模型 + 静态检查。不依赖 Logix Designer SDK，可单独测试。 -->
+  <ItemGroup>
+    <EmbeddedResource Include="../../data/instructions_v37.json" LogicalName="AbMcp.Analysis.instructions_v37.json" />
+    <!-- V37 程序导出（ProductDefinedTypes）里收集的内置结构成员表，静态检查核对成员名用 -->
+    <EmbeddedResource Include="../../data/builtin_types_v37.json" LogicalName="AbMcp.Analysis.builtin_types_v37.json" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,28 @@
+[
+  {
+    "tool": "CreateProgram",
+    "args": {
+      "name": "C01_StartStop",
+      "task": "MainTask",
+      "mainRoutine": "MainRoutine",
+      "mainRoutineType": "RLL",
+      "description": "C01: 电机启保停 + 急停 + 过载锁存 + 复位"
+    }
+  },
+  {
+    "tool": "CreateTags",
+    "args": {
+      "program": "C01_StartStop",
+      "tags": "[{\"name\": \"Start_PB\", \"dataType\": \"BOOL\", \"value\": \"0\", \"description\": \"启动按钮（常开）\"}, {\"name\": \"Stop_NC\", \"dataType\": \"BOOL\", \"value\": \"1\", \"description\": \"停止按钮（常闭，1=正常）\"}, {\"name\": \"EStop_OK\", \"dataType\": \"BOOL\", \"value\": \"1\", \"description\": \"急停正常（1=未拍下）\"}, {\"name\": \"Overload_Trip\", \"dataType\": \"BOOL\", \"value\": \"0\", \"description\": \"过载热继跳闸（1=过载）\"}, {\"name\": \"Reset_PB\", \"dataType\": \"BOOL\", \"value\": \"0\", \"description\": \"故障复位按钮\"}, {\"name\": \"Fault_Latched\", \"dataType\": \"BOOL\", \"value\": \"0\", \"description\": \"故障锁存标志\"}, {\"name\": \"Motor_Run\", \"dataType\": \"BOOL\", \"value\": \"0\", \"description\": \"电机运行输出\"}]"
+    }
+  },
+  {
+    "tool": "WriteRungs",
+    "args": {
+      "program": "C01_StartStop",
+      "routine": "MainRoutine",
+      "mode": "append",
+      "rungs": "[{\"text\": \"XIC(S:FS)OTU(Motor_Run)OTU(Fault_Latched);\", \"comment\": \"首扫描清零运行输出与故障锁存\"}, {\"text\": \"[XIC(Overload_Trip),XIO(EStop_OK)]OTL(Fault_Latched);\", \"comment\": \"过载或急停拍下时锁存故障\"}, {\"text\": \"XIC(Reset_PB)XIO(Overload_Trip)XIC(EStop_OK)OTU(Fault_Latched);\", \"comment\": \"过载消除且急停正常时允许复位故障\"}, {\"text\": \"[XIC(Start_PB),XIC(Motor_Run)]XIC(Stop_NC)XIC(EStop_OK)XIO(Fault_Latched)OTE(Motor_Run);\", \"comment\": \"电机启保停主回路（含急停、停止与故障互锁）\"}]"
+    }
+  }
+]

@@ -1,0 +1,28 @@
+[
+  {
+    "tool": "CreateProgram",
+    "args": {
+      "name": "C13_Clock",
+      "task": "MainTask",
+      "mainRoutine": "MainRoutine",
+      "mainRoutineType": "RLL",
+      "description": "C13: GSV 读 WallClockTime，按设定的时:分定时启停一台泵（支持跨日时间窗与离线仿真时钟切换）"
+    }
+  },
+  {
+    "tool": "CreateTags",
+    "args": {
+      "program": "C13_Clock",
+      "tags": "[{\"name\": \"Clock_Local\", \"dataType\": \"DINT\", \"dimensions\": \"7\", \"description\": \"WallClockTime.LocalDateTime（0=年,1=月,2=日,3=时,4=分,5=秒,6=微秒）\"}, {\"name\": \"Use_Sim_Time\", \"dataType\": \"BOOL\", \"value\": \"0\", \"description\": \"离线仿真测试开关（0=GSV实时读取,1=用Sim_Hour/Sim_Minute）\"}, {\"name\": \"Sim_Hour\", \"dataType\": \"DINT\", \"value\": \"0\", \"description\": \"仿真测试小时(0..23)\"}, {\"name\": \"Sim_Minute\", \"dataType\": \"DINT\", \"value\": \"0\", \"description\": \"仿真测试分钟(0..59)\"}, {\"name\": \"Schedule_Enable\", \"dataType\": \"BOOL\", \"value\": \"1\", \"description\": \"定时启停总使能\"}, {\"name\": \"EStop_OK\", \"dataType\": \"BOOL\", \"value\": \"1\", \"description\": \"急停正常\"}, {\"name\": \"Start_Hour\", \"dataType\": \"DINT\", \"value\": \"8\", \"description\": \"定时启动小时(0..23)\"}, {\"name\": \"Start_Min\", \"dataType\": \"DINT\", \"value\": \"30\", \"description\": \"定时启动分钟(0..59)\"}, {\"name\": \"Stop_Hour\", \"dataType\": \"DINT\", \"value\": \"17\", \"description\": \"定时停止小时(0..23)\"}, {\"name\": \"Stop_Min\", \"dataType\": \"DINT\", \"value\": \"0\", \"description\": \"定时停止分钟(0..59)\"}, {\"name\": \"Cur_Hour\", \"dataType\": \"DINT\", \"value\": \"0\", \"description\": \"当前有效小时\"}, {\"name\": \"Cur_Min\", \"dataType\": \"DINT\", \"value\": \"0\", \"description\": \"当前有效分钟\"}, {\"name\": \"Cur_Total_Min\", \"dataType\": \"DINT\", \"value\": \"0\", \"description\": \"当前时刻换算为当日分钟数(0..1439)\"}, {\"name\": \"Start_Total_Min\", \"dataType\": \"DINT\", \"value\": \"0\", \"description\": \"启动时刻当日分钟数\"}, {\"name\": \"Stop_Total_Min\", \"dataType\": \"DINT\", \"value\": \"0\", \"description\": \"停止时刻当日分钟数\"}, {\"name\": \"In_Window\", \"dataType\": \"BOOL\", \"value\": \"0\", \"description\": \"当前处于定时运行时间窗内\"}, {\"name\": \"Pump_Run\", \"dataType\": \"BOOL\", \"value\": \"0\", \"description\": \"泵运行输出\"}]"
+    }
+  },
+  {
+    "tool": "WriteRungs",
+    "args": {
+      "program": "C13_Clock",
+      "routine": "MainRoutine",
+      "mode": "append",
+      "rungs": "[{\"text\": \"XIC(S:FS)OTU(Pump_Run)OTU(In_Window);\", \"comment\": \"首扫描清零泵输出\"}, {\"text\": \"XIO(Use_Sim_Time)[GSV(WallClockTime,,LocalDateTime,Clock_Local[0]),MOVE(Clock_Local[3],Cur_Hour),MOVE(Clock_Local[4],Cur_Min)];\", \"comment\": \"正常模式下用 GSV 读取控制器本地时钟并提取时与分\"}, {\"text\": \"XIC(Use_Sim_Time)[MOVE(Sim_Hour,Cur_Hour),MOVE(Sim_Minute,Cur_Min)];\", \"comment\": \"离线测试模式下使用外部给定的模拟时与分\"}, {\"text\": \"[CPT(Cur_Total_Min,Cur_Hour*60+Cur_Min),CPT(Start_Total_Min,Start_Hour*60+Start_Min),CPT(Stop_Total_Min,Stop_Hour*60+Stop_Min)];\", \"comment\": \"将当前/启动/停止时刻统一换算为当日分钟数\"}, {\"text\": \"[CMP(Start_Total_Min<Stop_Total_Min)CMP(Cur_Total_Min>=Start_Total_Min)CMP(Cur_Total_Min<Stop_Total_Min),CMP(Start_Total_Min>Stop_Total_Min)[CMP(Cur_Total_Min>=Start_Total_Min),CMP(Cur_Total_Min<Stop_Total_Min)]]OTE(In_Window);\", \"comment\": \"判断是否处于定时运行窗口（兼容日内与跨午夜窗口）\"}, {\"text\": \"XIC(Schedule_Enable)XIC(EStop_OK)XIC(In_Window)OTE(Pump_Run);\", \"comment\": \"使能、急停正常且在时间窗内启动泵\"}]"
+    }
+  }
+]

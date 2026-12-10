@@ -1,0 +1,48 @@
+[
+  {
+    "tool": "CreateTags",
+    "args": {
+      "tags": "[{\"name\": \"Remote_Read_Buf\", \"dataType\": \"DINT\", \"dimensions\": \"10\", \"description\": \"C11: MSG 读远程 PLC 数组目标缓冲区\"}]"
+    }
+  },
+  {
+    "tool": "ConfigureMessageTag",
+    "args": {
+      "name": "MSG_ReadRemote",
+      "messageType": "CIP Data Table Read",
+      "connectionPath": "2, 192.168.1.20",
+      "sourceTag": "Remote_Send_Buf[0]",
+      "destinationTag": "Remote_Read_Buf[0]",
+      "requestedLength": 10,
+      "connected": true,
+      "cacheConnections": true,
+      "description": "C11: CIP Data Table Read 读取远程 PLC 10 个 DINT 数组"
+    }
+  },
+  {
+    "tool": "CreateProgram",
+    "args": {
+      "name": "C11_Message",
+      "task": "MainTask",
+      "mainRoutine": "MainRoutine",
+      "mainRoutineType": "RLL",
+      "description": "C11: MSG 读远程 PLC 数组（CIP Data Table Read + 周期/手动触发 + 成功/失败统计与故障锁存）"
+    }
+  },
+  {
+    "tool": "CreateTags",
+    "args": {
+      "program": "C11_Message",
+      "tags": "[{\"name\": \"Enable_Poll\", \"dataType\": \"BOOL\", \"value\": \"0\", \"description\": \"周期轮询使能\"}, {\"name\": \"Poll_Interval_Ms\", \"dataType\": \"DINT\", \"value\": \"500\", \"description\": \"轮询周期(ms)\"}, {\"name\": \"Trigger_Now\", \"dataType\": \"BOOL\", \"value\": \"0\", \"description\": \"手动单次触发读取\"}, {\"name\": \"Reset_Stats\", \"dataType\": \"BOOL\", \"value\": \"0\", \"description\": \"复位统计与通信故障\"}, {\"name\": \"T_Poll\", \"dataType\": \"TIMER\", \"description\": \"轮询周期定时器\"}, {\"name\": \"ONS_Manual\", \"dataType\": \"BOOL\", \"value\": \"0\", \"description\": \"手动触发上升沿\"}, {\"name\": \"ONS_Done\", \"dataType\": \"BOOL\", \"value\": \"0\", \"description\": \"完成上升沿\"}, {\"name\": \"ONS_Err\", \"dataType\": \"BOOL\", \"value\": \"0\", \"description\": \"错误上升沿\"}, {\"name\": \"Msg_Trig\", \"dataType\": \"BOOL\", \"value\": \"0\", \"description\": \"MSG 触发线圈\"}, {\"name\": \"Done_Count\", \"dataType\": \"DINT\", \"value\": \"0\", \"description\": \"读取成功次数\"}, {\"name\": \"Err_Count\", \"dataType\": \"DINT\", \"value\": \"0\", \"description\": \"读取失败次数\"}, {\"name\": \"Last_Err_Code\", \"dataType\": \"DINT\", \"value\": \"0\", \"description\": \"最近一次错误码\"}, {\"name\": \"Comm_Fault\", \"dataType\": \"BOOL\", \"value\": \"0\", \"description\": \"通信故障锁存\"}]"
+    }
+  },
+  {
+    "tool": "WriteRungs",
+    "args": {
+      "program": "C11_Message",
+      "routine": "MainRoutine",
+      "mode": "append",
+      "rungs": "[{\"text\": \"XIC(S:FS)[MOVE(0,Done_Count),MOVE(0,Err_Count),MOVE(0,Last_Err_Code),OTU(Comm_Fault)];\", \"comment\": \"首扫描清零统计与通信故障\"}, {\"text\": \"GT(Poll_Interval_Ms,0)MOVE(Poll_Interval_Ms,T_Poll.PRE);\", \"comment\": \"同步轮询周期预设值\"}, {\"text\": \"XIC(Enable_Poll)XIO(T_Poll.DN)XIO(MSG_ReadRemote.EN)TON(T_Poll,500,0);\", \"comment\": \"空闲时周期轮询定时\"}, {\"text\": \"[XIC(T_Poll.DN),XIC(Trigger_Now)ONS(ONS_Manual)]XIO(MSG_ReadRemote.EN)OTE(Msg_Trig);\", \"comment\": \"周期到或手动触发且 MSG 未忙时发出读触发\"}, {\"text\": \"XIC(Msg_Trig)MSG(MSG_ReadRemote);\", \"comment\": \"执行 CIP Data Table Read 读取远程数组\"}, {\"text\": \"XIC(MSG_ReadRemote.DN)ONS(ONS_Done)[ADD(Done_Count,1,Done_Count),OTU(Comm_Fault)];\", \"comment\": \"读取成功递增计数并清除故障\"}, {\"text\": \"XIC(MSG_ReadRemote.ER)ONS(ONS_Err)[ADD(Err_Count,1,Err_Count),MOVE(MSG_ReadRemote.ERR,Last_Err_Code),OTL(Comm_Fault)];\", \"comment\": \"读取失败记录错误码并锁存故障\"}, {\"text\": \"XIC(Reset_Stats)[MOVE(0,Done_Count),MOVE(0,Err_Count),MOVE(0,Last_Err_Code),OTU(Comm_Fault)];\", \"comment\": \"手动清零统计与故障锁存\"}]"
+    }
+  }
+]

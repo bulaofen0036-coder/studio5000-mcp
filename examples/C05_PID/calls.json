@@ -1,0 +1,27 @@
+[
+  {
+    "tool": "CreateProgram",
+    "args": {
+      "name": "C05_PID",
+      "task": "MainTask",
+      "mainRoutine": "MainRoutine",
+      "mainRoutineType": "ST",
+      "description": "C05: 液位 PID 控制（手动/自动无扰切换，输出限幅与急停安全输出）"
+    }
+  },
+  {
+    "tool": "CreateTags",
+    "args": {
+      "program": "C05_PID",
+      "tags": "[{\"name\": \"LevelCtrl\", \"dataType\": \"PID\", \"description\": \"液位 PID 控制结构\"}, {\"name\": \"MasterDummy\", \"dataType\": \"PID\", \"description\": \"级联主环占位（未用）\"}, {\"name\": \"PV_Level\", \"dataType\": \"REAL\", \"value\": \"0.0\", \"description\": \"当前液位测量值(m)\"}, {\"name\": \"SP_Level\", \"dataType\": \"REAL\", \"value\": \"2.5\", \"description\": \"液位设定值(m)\"}, {\"name\": \"Tieback_Pct\", \"dataType\": \"REAL\", \"value\": \"0.0\", \"description\": \"手动跟踪回授值(%)\"}, {\"name\": \"CV_Raw\", \"dataType\": \"REAL\", \"value\": \"0.0\", \"description\": \"PID 原始控制输出(%)\"}, {\"name\": \"InHold_Bit\", \"dataType\": \"BOOL\", \"value\": \"0\", \"description\": \"保持位\"}, {\"name\": \"InHold_Val\", \"dataType\": \"REAL\", \"value\": \"0.0\", \"description\": \"保持值\"}, {\"name\": \"Auto_Mode\", \"dataType\": \"BOOL\", \"value\": \"0\", \"description\": \"自动模式选择（1=自动，0=手动）\"}, {\"name\": \"EStop_OK\", \"dataType\": \"BOOL\", \"value\": \"1\", \"description\": \"急停正常（0时强制手动输出0）\"}, {\"name\": \"Man_Out_Pct\", \"dataType\": \"REAL\", \"value\": \"0.0\", \"description\": \"手动输出给定(%)\"}, {\"name\": \"Out_Min_Pct\", \"dataType\": \"REAL\", \"value\": \"0.0\", \"description\": \"输出限幅下限(%)\"}, {\"name\": \"Out_Max_Pct\", \"dataType\": \"REAL\", \"value\": \"100.0\", \"description\": \"输出限幅上限(%)\"}, {\"name\": \"Kp\", \"dataType\": \"REAL\", \"value\": \"2.0\", \"description\": \"比例增益\"}, {\"name\": \"Ki\", \"dataType\": \"REAL\", \"value\": \"0.2\", \"description\": \"积分增益\"}, {\"name\": \"Kd\", \"dataType\": \"REAL\", \"value\": \"0.0\", \"description\": \"微分增益\"}, {\"name\": \"Valve_Out_Pct\", \"dataType\": \"REAL\", \"value\": \"0.0\", \"description\": \"调节阀最终开度输出(%)\"}, {\"name\": \"Is_Auto\", \"dataType\": \"BOOL\", \"value\": \"0\", \"description\": \"当前处于自动状态\"}, {\"name\": \"Is_Manual\", \"dataType\": \"BOOL\", \"value\": \"0\", \"description\": \"当前处于手动状态\"}, {\"name\": \"Prev_Auto\", \"dataType\": \"BOOL\", \"value\": \"0\", \"description\": \"上一周期自动模式记忆（用于无扰跟踪）\"}]"
+    }
+  },
+  {
+    "tool": "WriteStRoutine",
+    "args": {
+      "program": "C05_PID",
+      "routine": "MainRoutine",
+      "code": "// C05_PID: 液位 PID 控制，带手动/自动无扰切换、输出限幅与急停安全输出\nIF S:FS THEN\n    LevelCtrl.UPD := 0.01;           // 10ms 周期任务刷新周期\n    LevelCtrl.MINS := 0.0;\n    LevelCtrl.MAXS := 5.0;\n    LevelCtrl.MINI := 0.0;\n    LevelCtrl.MAXI := 5.0;\n    LevelCtrl.MINO := 0.0;\n    LevelCtrl.MAXO := 100.0;\n    LevelCtrl.SWM := 1;              // 上电默认手动模式\n    LevelCtrl.SO := 0.0;\n    Man_Out_Pct := 0.0;\n    Prev_Auto := 0;\nEND_IF;\n\n// 同步 PID 参数与限幅\nLevelCtrl.SP := SP_Level;\nLevelCtrl.KP := Kp;\nLevelCtrl.KI := Ki;\nLevelCtrl.KD := Kd;\nLevelCtrl.MINO := Out_Min_Pct;\nLevelCtrl.MAXO := Out_Max_Pct;\n\n// 急停优先：急停拍下时强制切手动并将输出置 0\nIF NOT EStop_OK THEN\n    LevelCtrl.SWM := 1;\n    Man_Out_Pct := 0.0;\n    LevelCtrl.SO := 0.0;\n    Tieback_Pct := 0.0;\n    Prev_Auto := 0;\nELSIF Auto_Mode THEN\n    // 手动->自动：SWM 由 1->0，PID 从当前 SO 无扰切入自动\n    LevelCtrl.SWM := 0;\n    Prev_Auto := 1;\nELSE\n    // 自动->手动：首扫将手动给定跟踪至当前输出，实现无扰切换\n    IF Prev_Auto THEN\n        Man_Out_Pct := Valve_Out_Pct;\n        Prev_Auto := 0;\n    END_IF;\n    // 手动输出限幅\n    IF Man_Out_Pct > Out_Max_Pct THEN\n        Man_Out_Pct := Out_Max_Pct;\n    ELSIF Man_Out_Pct < Out_Min_Pct THEN\n        Man_Out_Pct := Out_Min_Pct;\n    END_IF;\n    LevelCtrl.SWM := 1;\n    LevelCtrl.SO := Man_Out_Pct;\n    Tieback_Pct := Man_Out_Pct;\nEND_IF;\n\n// 执行 PID 运算\nPID(LevelCtrl, PV_Level, Tieback_Pct, CV_Raw, MasterDummy, InHold_Bit, InHold_Val);\n\n// 最终输出限幅\nIF CV_Raw > Out_Max_Pct THEN\n    Valve_Out_Pct := Out_Max_Pct;\nELSIF CV_Raw < Out_Min_Pct THEN\n    Valve_Out_Pct := Out_Min_Pct;\nELSE\n    Valve_Out_Pct := CV_Raw;\nEND_IF;\n\n// 自动模式下持续跟踪手动给定，保证随时无扰切回手动\nIF (NOT LevelCtrl.SWM) AND EStop_OK THEN\n    Man_Out_Pct := Valve_Out_Pct;\n    Tieback_Pct := Valve_Out_Pct;\nEND_IF;\n\nIs_Auto := NOT LevelCtrl.SWM;\nIs_Manual := LevelCtrl.SWM;"
+    }
+  }
+]

@@ -1,0 +1,28 @@
+[
+  {
+    "tool": "CreateProgram",
+    "args": {
+      "name": "C04_AnalogAlarm",
+      "task": "MainTask",
+      "mainRoutine": "MainRoutine",
+      "mainRoutineType": "RLL",
+      "description": "C04: 模拟量标定（0..27648→工程量）+ 高高/高/低/低低四级报警（含回差和延时确认）"
+    }
+  },
+  {
+    "tool": "CreateTags",
+    "args": {
+      "program": "C04_AnalogAlarm",
+      "tags": "[{\"name\": \"AI_Raw\", \"dataType\": \"DINT\", \"value\": \"0\", \"description\": \"模拟量原始通道值（0..27648）\"}, {\"name\": \"Raw_Min\", \"dataType\": \"REAL\", \"value\": \"0.0\", \"description\": \"原始量程下限\"}, {\"name\": \"Raw_Max\", \"dataType\": \"REAL\", \"value\": \"27648.0\", \"description\": \"原始量程上限\"}, {\"name\": \"Eng_Min\", \"dataType\": \"REAL\", \"value\": \"0.0\", \"description\": \"工程量下限(m)\"}, {\"name\": \"Eng_Max\", \"dataType\": \"REAL\", \"value\": \"5.0\", \"description\": \"工程量上限(m)\"}, {\"name\": \"Level_m\", \"dataType\": \"REAL\", \"value\": \"0.0\", \"description\": \"标定后工程量液位(m)\"}, {\"name\": \"HH_Lim\", \"dataType\": \"REAL\", \"value\": \"4.5\", \"description\": \"高高报警阈值(m)\"}, {\"name\": \"H_Lim\", \"dataType\": \"REAL\", \"value\": \"4.0\", \"description\": \"高报警阈值(m)\"}, {\"name\": \"L_Lim\", \"dataType\": \"REAL\", \"value\": \"1.0\", \"description\": \"低报警阈值(m)\"}, {\"name\": \"LL_Lim\", \"dataType\": \"REAL\", \"value\": \"0.5\", \"description\": \"低低报警阈值(m)\"}, {\"name\": \"Deadband\", \"dataType\": \"REAL\", \"value\": \"0.1\", \"description\": \"报警回差(m)\"}, {\"name\": \"Delay_Ms\", \"dataType\": \"DINT\", \"value\": \"500\", \"description\": \"报警延时确认时间(ms)\"}, {\"name\": \"AI_Fault\", \"dataType\": \"BOOL\", \"value\": \"0\", \"description\": \"通道超量程/断线故障\"}, {\"name\": \"HH_Cond\", \"dataType\": \"BOOL\", \"value\": \"0\", \"description\": \"高高报警带回差条件\"}, {\"name\": \"H_Cond\", \"dataType\": \"BOOL\", \"value\": \"0\", \"description\": \"高报警带回差条件\"}, {\"name\": \"L_Cond\", \"dataType\": \"BOOL\", \"value\": \"0\", \"description\": \"低报警带回差条件\"}, {\"name\": \"LL_Cond\", \"dataType\": \"BOOL\", \"value\": \"0\", \"description\": \"低低报警带回差条件\"}, {\"name\": \"T_HH\", \"dataType\": \"TIMER\", \"description\": \"高高报警延时确认定时器\"}, {\"name\": \"T_H\", \"dataType\": \"TIMER\", \"description\": \"高报警延时确认定时器\"}, {\"name\": \"T_L\", \"dataType\": \"TIMER\", \"description\": \"低报警延时确认定时器\"}, {\"name\": \"T_LL\", \"dataType\": \"TIMER\", \"description\": \"低低报警延时确认定时器\"}, {\"name\": \"Alm_HH\", \"dataType\": \"BOOL\", \"value\": \"0\", \"description\": \"高高报警输出\"}, {\"name\": \"Alm_H\", \"dataType\": \"BOOL\", \"value\": \"0\", \"description\": \"高报警输出\"}, {\"name\": \"Alm_L\", \"dataType\": \"BOOL\", \"value\": \"0\", \"description\": \"低报警输出\"}, {\"name\": \"Alm_LL\", \"dataType\": \"BOOL\", \"value\": \"0\", \"description\": \"低低报警输出\"}]"
+    }
+  },
+  {
+    "tool": "WriteRungs",
+    "args": {
+      "program": "C04_AnalogAlarm",
+      "routine": "MainRoutine",
+      "mode": "append",
+      "rungs": "[{\"text\": \"XIC(S:FS)OTU(HH_Cond)OTU(H_Cond)OTU(L_Cond)OTU(LL_Cond)OTU(Alm_HH)OTU(Alm_H)OTU(Alm_L)OTU(Alm_LL);\", \"comment\": \"首扫描清零报警条件与输出\"}, {\"text\": \"[LT(AI_Raw,-500),GT(AI_Raw,29000)]OTE(AI_Fault);\", \"comment\": \"模拟量断线或严重超量程诊断\"}, {\"text\": \"GT(Raw_Max,Raw_Min)CPT(Level_m,Eng_Min+(AI_Raw-Raw_Min)*(Eng_Max-Eng_Min)/(Raw_Max-Raw_Min));\", \"comment\": \"线性标定 0..27648 转为工程量(m)\"}, {\"text\": \"GT(Delay_Ms,0)[MOVE(Delay_Ms,T_HH.PRE),MOVE(Delay_Ms,T_H.PRE),MOVE(Delay_Ms,T_L.PRE),MOVE(Delay_Ms,T_LL.PRE)];\", \"comment\": \"同步四级报警延时预设值\"}, {\"text\": \"CMP(Level_m>=HH_Lim)OTL(HH_Cond);\", \"comment\": \"高高报警置位条件\"}, {\"text\": \"CMP(Level_m<=(HH_Lim-Deadband))OTU(HH_Cond);\", \"comment\": \"高高报警回差复位条件\"}, {\"text\": \"CMP(Level_m>=H_Lim)OTL(H_Cond);\", \"comment\": \"高报警置位条件\"}, {\"text\": \"CMP(Level_m<=(H_Lim-Deadband))OTU(H_Cond);\", \"comment\": \"高报警回差复位条件\"}, {\"text\": \"CMP(Level_m<=L_Lim)OTL(L_Cond);\", \"comment\": \"低报警置位条件\"}, {\"text\": \"CMP(Level_m>=(L_Lim+Deadband))OTU(L_Cond);\", \"comment\": \"低报警回差复位条件\"}, {\"text\": \"CMP(Level_m<=LL_Lim)OTL(LL_Cond);\", \"comment\": \"低低报警置位条件\"}, {\"text\": \"CMP(Level_m>=(LL_Lim+Deadband))OTU(LL_Cond);\", \"comment\": \"低低报警回差复位条件\"}, {\"text\": \"XIC(HH_Cond)XIO(AI_Fault)TON(T_HH,500,0);\", \"comment\": \"高高报警延时确认\"}, {\"text\": \"XIC(T_HH.DN)OTE(Alm_HH);\", \"comment\": \"高高报警输出\"}, {\"text\": \"XIC(H_Cond)XIO(AI_Fault)TON(T_H,500,0);\", \"comment\": \"高报警延时确认\"}, {\"text\": \"XIC(T_H.DN)OTE(Alm_H);\", \"comment\": \"高报警输出\"}, {\"text\": \"XIC(L_Cond)XIO(AI_Fault)TON(T_L,500,0);\", \"comment\": \"低报警延时确认\"}, {\"text\": \"XIC(T_L.DN)OTE(Alm_L);\", \"comment\": \"低报警输出\"}, {\"text\": \"XIC(LL_Cond)XIO(AI_Fault)TON(T_LL,500,0);\", \"comment\": \"低低报警延时确认\"}, {\"text\": \"XIC(T_LL.DN)OTE(Alm_LL);\", \"comment\": \"低低报警输出\"}]"
+    }
+  }
+]

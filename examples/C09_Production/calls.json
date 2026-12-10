@@ -1,0 +1,28 @@
+[
+  {
+    "tool": "CreateProgram",
+    "args": {
+      "name": "C09_Production",
+      "task": "MainTask",
+      "mainRoutine": "MainRoutine",
+      "mainRoutineType": "RLL",
+      "description": "C09: 计件 + 批次 + 班次产量统计（上升沿、批次清零、24小时分时累计）"
+    }
+  },
+  {
+    "tool": "CreateTags",
+    "args": {
+      "program": "C09_Production",
+      "tags": "[{\"name\": \"Part_Sensor\", \"dataType\": \"BOOL\", \"value\": \"0\", \"description\": \"工件光电传感器输入\"}, {\"name\": \"Batch_Target\", \"dataType\": \"DINT\", \"value\": \"10\", \"description\": \"单批次目标件数\"}, {\"name\": \"Current_Hour\", \"dataType\": \"DINT\", \"value\": \"0\", \"description\": \"当前小时索引(0..23)\"}, {\"name\": \"Batch_Reset_PB\", \"dataType\": \"BOOL\", \"value\": \"0\", \"description\": \"批次清零按钮\"}, {\"name\": \"Shift_Reset_PB\", \"dataType\": \"BOOL\", \"value\": \"0\", \"description\": \"换班清零按钮\"}, {\"name\": \"Batch_Count\", \"dataType\": \"DINT\", \"value\": \"0\", \"description\": \"当前批次计件数\"}, {\"name\": \"Batch_Full\", \"dataType\": \"BOOL\", \"value\": \"0\", \"description\": \"批次达标标志\"}, {\"name\": \"Shift_Count\", \"dataType\": \"DINT\", \"value\": \"0\", \"description\": \"当班总产量\"}, {\"name\": \"Total_Count\", \"dataType\": \"DINT\", \"value\": \"0\", \"description\": \"累计总产量\"}, {\"name\": \"Hourly_Count\", \"dataType\": \"DINT\", \"dimensions\": \"24\", \"description\": \"24 小时分时产量数组\"}, {\"name\": \"ONS_Part\", \"dataType\": \"BOOL\", \"value\": \"0\", \"description\": \"工件上升沿存储位\"}, {\"name\": \"ONS_BatchRst\", \"dataType\": \"BOOL\", \"value\": \"0\", \"description\": \"批次清零上升沿存储位\"}, {\"name\": \"ONS_ShiftRst\", \"dataType\": \"BOOL\", \"value\": \"0\", \"description\": \"换班清零上升沿存储位\"}, {\"name\": \"Part_Pulse\", \"dataType\": \"BOOL\", \"value\": \"0\", \"description\": \"工件计数单周期脉冲\"}]"
+    }
+  },
+  {
+    "tool": "WriteRungs",
+    "args": {
+      "program": "C09_Production",
+      "routine": "MainRoutine",
+      "mode": "append",
+      "rungs": "[{\"text\": \"XIC(S:FS)[MOVE(0,Batch_Count),MOVE(0,Shift_Count),OTU(Batch_Full)];\", \"comment\": \"首扫描初始化批次和班次状态\"}, {\"text\": \"XIC(Part_Sensor)ONS(ONS_Part)OTE(Part_Pulse);\", \"comment\": \"工件传感器上升沿检出单周期脉冲\"}, {\"text\": \"XIC(Part_Pulse)[ADD(Batch_Count,1,Batch_Count),ADD(Shift_Count,1,Shift_Count),ADD(Total_Count,1,Total_Count)];\", \"comment\": \"累加当前批次、当班与历史总产量\"}, {\"text\": \"XIC(Part_Pulse)CMP(Current_Hour>=0)CMP(Current_Hour<=23)ADD(Hourly_Count[Current_Hour],1,Hourly_Count[Current_Hour]);\", \"comment\": \"按当前小时(0..23)累加分时产量\"}, {\"text\": \"GT(Batch_Target,0)CMP(Batch_Count>=Batch_Target)OTE(Batch_Full);\", \"comment\": \"判断当前批次是否达标\"}, {\"text\": \"XIC(Batch_Reset_PB)ONS(ONS_BatchRst)[MOVE(0,Batch_Count),OTU(Batch_Full)];\", \"comment\": \"批次手动清零（上升沿触发）\"}, {\"text\": \"XIC(Shift_Reset_PB)ONS(ONS_ShiftRst)[MOVE(0,Shift_Count),MOVE(0,Batch_Count),OTU(Batch_Full),FLL(0,Hourly_Count[0],24)];\", \"comment\": \"换班清零（清零当班、批次及 24 小时数组）\"}]"
+    }
+  }
+]

@@ -1,0 +1,28 @@
+[
+  {
+    "tool": "CreateProgram",
+    "args": {
+      "name": "C10_CraneTravel",
+      "task": "MainTask",
+      "mainRoutine": "MainRoutine",
+      "mainRoutineType": "RLL",
+      "description": "C10: 天车大车行走（正反向、变频器就绪/故障、开闸延时、一档/二档速度、限位、故障字锁存与复位）"
+    }
+  },
+  {
+    "tool": "CreateTags",
+    "args": {
+      "program": "C10_CraneTravel",
+      "tags": "[{\"name\": \"EStop_OK\", \"dataType\": \"BOOL\", \"value\": \"1\", \"description\": \"急停正常\"}, {\"name\": \"VFD_Ready\", \"dataType\": \"BOOL\", \"value\": \"1\", \"description\": \"变频器就绪信号\"}, {\"name\": \"VFD_Fault\", \"dataType\": \"BOOL\", \"value\": \"0\", \"description\": \"变频器故障输入\"}, {\"name\": \"Cmd_Fwd\", \"dataType\": \"BOOL\", \"value\": \"0\", \"description\": \"正向行走手柄命令\"}, {\"name\": \"Cmd_Rev\", \"dataType\": \"BOOL\", \"value\": \"0\", \"description\": \"反向行走手柄命令\"}, {\"name\": \"Cmd_Spd2\", \"dataType\": \"BOOL\", \"value\": \"0\", \"description\": \"二档高速手柄命令\"}, {\"name\": \"Limit_Fwd_Slow\", \"dataType\": \"BOOL\", \"value\": \"0\", \"description\": \"正向减速限位（触发时强制一档）\"}, {\"name\": \"Limit_Fwd_Stop\", \"dataType\": \"BOOL\", \"value\": \"0\", \"description\": \"正向终点停止限位\"}, {\"name\": \"Limit_Rev_Slow\", \"dataType\": \"BOOL\", \"value\": \"0\", \"description\": \"反向减速限位（触发时强制一档）\"}, {\"name\": \"Limit_Rev_Stop\", \"dataType\": \"BOOL\", \"value\": \"0\", \"description\": \"反向终点停止限位\"}, {\"name\": \"Reset_PB\", \"dataType\": \"BOOL\", \"value\": \"0\", \"description\": \"故障复位按钮\"}, {\"name\": \"Speed1_Hz\", \"dataType\": \"REAL\", \"value\": \"15.0\", \"description\": \"一档低速频率给定(Hz)\"}, {\"name\": \"Speed2_Hz\", \"dataType\": \"REAL\", \"value\": \"45.0\", \"description\": \"二档高速频率给定(Hz)\"}, {\"name\": \"Brake_Open_Dly_Ms\", \"dataType\": \"DINT\", \"value\": \"300\", \"description\": \"变频器启动后开闸延时(ms)\"}, {\"name\": \"VFD_Run_Fwd\", \"dataType\": \"BOOL\", \"value\": \"0\", \"description\": \"变频器正转启动输出\"}, {\"name\": \"VFD_Run_Rev\", \"dataType\": \"BOOL\", \"value\": \"0\", \"description\": \"变频器反转启动输出\"}, {\"name\": \"Brake_Release\", \"dataType\": \"BOOL\", \"value\": \"0\", \"description\": \"抱闸打开输出\"}, {\"name\": \"Freq_Ref_Hz\", \"dataType\": \"REAL\", \"value\": \"0.0\", \"description\": \"输出频率给定(Hz)\"}, {\"name\": \"T_BrakeOpen\", \"dataType\": \"TIMER\", \"description\": \"开闸延时定时器\"}, {\"name\": \"Fault_Word\", \"dataType\": \"DINT\", \"value\": \"0\", \"description\": \"故障锁存字（Bit0=急停,Bit1=变频器故障,Bit2=未就绪启动,Bit3=正反同时命令）\"}, {\"name\": \"Any_Fault\", \"dataType\": \"BOOL\", \"value\": \"0\", \"description\": \"任意故障汇总标志\"}]"
+    }
+  },
+  {
+    "tool": "WriteRungs",
+    "args": {
+      "program": "C10_CraneTravel",
+      "routine": "MainRoutine",
+      "mode": "append",
+      "rungs": "[{\"text\": \"XIC(S:FS)[MOVE(0,Fault_Word),MOVE(0.0,Freq_Ref_Hz),OTU(VFD_Run_Fwd),OTU(VFD_Run_Rev),OTU(Brake_Release)];\", \"comment\": \"首扫描清零输出、频率给定与故障字\"}, {\"text\": \"GT(Brake_Open_Dly_Ms,0)MOVE(Brake_Open_Dly_Ms,T_BrakeOpen.PRE);\", \"comment\": \"同步开闸延时预设值\"}, {\"text\": \"XIO(EStop_OK)OTL(Fault_Word.0);\", \"comment\": \"故障字 Bit0：急停拍下锁存\"}, {\"text\": \"XIC(VFD_Fault)OTL(Fault_Word.1);\", \"comment\": \"故障字 Bit1：变频器故障锁存\"}, {\"text\": \"[XIC(Cmd_Fwd),XIC(Cmd_Rev)]XIO(VFD_Ready)OTL(Fault_Word.2);\", \"comment\": \"故障字 Bit2：变频器未就绪时给行走命令\"}, {\"text\": \"XIC(Cmd_Fwd)XIC(Cmd_Rev)OTL(Fault_Word.3);\", \"comment\": \"故障字 Bit3：正反向手柄命令同时有效\"}, {\"text\": \"XIC(Reset_PB)XIC(EStop_OK)XIO(VFD_Fault)XIC(VFD_Ready)XIO(Cmd_Fwd)XIO(Cmd_Rev)MOVE(0,Fault_Word);\", \"comment\": \"故障条件消除且手柄回零后复位整个故障字\"}, {\"text\": \"CMP(Fault_Word<>0)OTE(Any_Fault);\", \"comment\": \"任意故障位非零时置位汇总标志\"}, {\"text\": \"XIC(Cmd_Fwd)XIO(Cmd_Rev)XIO(Limit_Fwd_Stop)XIC(EStop_OK)XIC(VFD_Ready)XIO(Any_Fault)OTE(VFD_Run_Fwd);\", \"comment\": \"正向运行输出（互锁反向、无故障、未到正向终点限位）\"}, {\"text\": \"XIC(Cmd_Rev)XIO(Cmd_Fwd)XIO(Limit_Rev_Stop)XIC(EStop_OK)XIC(VFD_Ready)XIO(Any_Fault)OTE(VFD_Run_Rev);\", \"comment\": \"反向运行输出（互锁正向、无故障、未到反向终点限位）\"}, {\"text\": \"[XIC(VFD_Run_Fwd),XIC(VFD_Run_Rev)]TON(T_BrakeOpen,300,0);\", \"comment\": \"变频器启动励磁后延时开闸\"}, {\"text\": \"[XIC(VFD_Run_Fwd),XIC(VFD_Run_Rev)]XIC(T_BrakeOpen.DN)OTE(Brake_Release);\", \"comment\": \"开闸延时到且变频器运行中打开抱闸\"}, {\"text\": \"XIO(VFD_Run_Fwd)XIO(VFD_Run_Rev)MOVE(0.0,Freq_Ref_Hz);\", \"comment\": \"停机时频率给定归零\"}, {\"text\": \"[XIC(VFD_Run_Fwd),XIC(VFD_Run_Rev)]MOVE(Speed1_Hz,Freq_Ref_Hz);\", \"comment\": \"运行时默认给出一档低速频率\"}, {\"text\": \"[XIC(VFD_Run_Fwd)XIO(Limit_Fwd_Slow),XIC(VFD_Run_Rev)XIO(Limit_Rev_Slow)]XIC(Cmd_Spd2)MOVE(Speed2_Hz,Freq_Ref_Hz);\", \"comment\": \"未触发对应方向减速限位且选择二档时给出二档高速频率\"}]"
+    }
+  }
+]

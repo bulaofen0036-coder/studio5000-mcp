@@ -1,0 +1,64 @@
+﻿<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<RSLogix5000Content SchemaRevision="1.0" SoftwareRevision="37.00" TargetName="UDT_Motor" TargetType="DataType" ContainsContext="true" ExportDate="Tue Dec 08 00:19:58 2026" ExportOptions="References NoRawData L5KData DecoratedData Context ProductDefinedTypes IOTags Dependencies ForceProtectedEncoding AllProjDocTrans">
+<Controller Use="Context" Name="AbCases">
+<DataTypes Use="Context">
+<DataType Name="BOOL" Family="NoFamily" Class="ProductDefined"/>
+<DataType Name="DINT" Family="NoFamily" Class="ProductDefined"/>
+<DataType Name="REAL" Family="NoFamily" Class="ProductDefined"/>
+<DataType Name="SINT" Family="NoFamily" Class="ProductDefined"/>
+<DataType Use="Target" Name="UDT_Motor" Family="NoFamily" Class="User">
+<Description>
+<![CDATA[电机控制与运行统计 UDT（用于 C07_MotorArray）]]>
+</Description>
+<Members>
+<Member Name="ZZZZZZZZZZUDT_Motor0" DataType="SINT" Dimension="0" Radix="Decimal" Hidden="true" ExternalAccess="Read/Write"/>
+<Member Name="CmdRun" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZUDT_Motor0" BitNumber="0" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[运行命令]]>
+</Description>
+</Member>
+<Member Name="FbRun" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZUDT_Motor0" BitNumber="1" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[运行反馈]]>
+</Description>
+</Member>
+<Member Name="FaultIn" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZUDT_Motor0" BitNumber="2" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[外部故障信号]]>
+</Description>
+</Member>
+<Member Name="Reset" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZUDT_Motor0" BitNumber="3" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[故障复位]]>
+</Description>
+</Member>
+<Member Name="RunOut" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZUDT_Motor0" BitNumber="4" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[运行输出]]>
+</Description>
+</Member>
+<Member Name="FaultLatched" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZUDT_Motor0" BitNumber="5" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[故障锁存]]>
+</Description>
+</Member>
+<Member Name="RunMs" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[累计运行毫秒]]>
+</Description>
+</Member>
+<Member Name="RunSec" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[累计运行秒]]>
+</Description>
+</Member>
+<Member Name="RunHours" DataType="REAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[累计运行小时]]>
+</Description>
+</Member>
+</Members>
+</DataType>
+</DataTypes>
+</Controller>
+</RSLogix5000Content>

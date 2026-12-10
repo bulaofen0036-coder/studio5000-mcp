@@ -1,0 +1,28 @@
+[
+  {
+    "tool": "CreateProgram",
+    "args": {
+      "name": "C03_StarDelta",
+      "task": "MainTask",
+      "mainRoutine": "MainRoutine",
+      "mainRoutineType": "RLL",
+      "description": "C03: 星三角降压启动（星→死区间隔→角，互锁与过载锁存）"
+    }
+  },
+  {
+    "tool": "CreateTags",
+    "args": {
+      "program": "C03_StarDelta",
+      "tags": "[{\"name\": \"Start_PB\", \"dataType\": \"BOOL\", \"value\": \"0\", \"description\": \"启动按钮\"}, {\"name\": \"Stop_NC\", \"dataType\": \"BOOL\", \"value\": \"1\", \"description\": \"停止按钮（常闭，1=正常）\"}, {\"name\": \"EStop_OK\", \"dataType\": \"BOOL\", \"value\": \"1\", \"description\": \"急停正常（1=正常）\"}, {\"name\": \"Overload_Trip\", \"dataType\": \"BOOL\", \"value\": \"0\", \"description\": \"过载热继跳闸\"}, {\"name\": \"Reset_PB\", \"dataType\": \"BOOL\", \"value\": \"0\", \"description\": \"故障复位按钮\"}, {\"name\": \"Star_Time_Ms\", \"dataType\": \"DINT\", \"value\": \"3000\", \"description\": \"星形阶段持续时间(ms)\"}, {\"name\": \"Switch_Gap_Ms\", \"dataType\": \"DINT\", \"value\": \"100\", \"description\": \"星→角切换间隔时间(ms)\"}, {\"name\": \"Fault_Latched\", \"dataType\": \"BOOL\", \"value\": \"0\", \"description\": \"故障锁存\"}, {\"name\": \"Run_Cmd\", \"dataType\": \"BOOL\", \"value\": \"0\", \"description\": \"运行保持标志\"}, {\"name\": \"KM_Main\", \"dataType\": \"BOOL\", \"value\": \"0\", \"description\": \"主接触器\"}, {\"name\": \"KM_Star\", \"dataType\": \"BOOL\", \"value\": \"0\", \"description\": \"星形接触器\"}, {\"name\": \"KM_Delta\", \"dataType\": \"BOOL\", \"value\": \"0\", \"description\": \"三角形接触器\"}, {\"name\": \"T_Star\", \"dataType\": \"TIMER\", \"description\": \"星形运行定时器\"}, {\"name\": \"T_Gap\", \"dataType\": \"TIMER\", \"description\": \"星→角切换间隔定时器\"}]"
+    }
+  },
+  {
+    "tool": "WriteRungs",
+    "args": {
+      "program": "C03_StarDelta",
+      "routine": "MainRoutine",
+      "mode": "append",
+      "rungs": "[{\"text\": \"XIC(S:FS)OTU(Run_Cmd)OTU(Fault_Latched)OTU(KM_Main)OTU(KM_Star)OTU(KM_Delta);\", \"comment\": \"首扫描清零接触器输出与故障锁存\"}, {\"text\": \"[XIC(Overload_Trip),XIO(EStop_OK)]OTL(Fault_Latched);\", \"comment\": \"过载或急停锁存故障\"}, {\"text\": \"XIC(Reset_PB)XIO(Overload_Trip)XIC(EStop_OK)OTU(Fault_Latched);\", \"comment\": \"故障消除后允许复位\"}, {\"text\": \"GT(Star_Time_Ms,0)MOVE(Star_Time_Ms,T_Star.PRE);\", \"comment\": \"同步星形运行定时预设值\"}, {\"text\": \"GT(Switch_Gap_Ms,0)MOVE(Switch_Gap_Ms,T_Gap.PRE);\", \"comment\": \"同步切换间隔预设值\"}, {\"text\": \"[XIC(Start_PB),XIC(Run_Cmd)]XIC(Stop_NC)XIC(EStop_OK)XIO(Fault_Latched)OTE(Run_Cmd);\", \"comment\": \"运行启保停保持\"}, {\"text\": \"XIC(Run_Cmd)OTE(KM_Main);\", \"comment\": \"主接触器吸合\"}, {\"text\": \"XIC(KM_Main)TON(T_Star,3000,0);\", \"comment\": \"星形运行计时\"}, {\"text\": \"XIC(KM_Main)XIO(T_Star.DN)XIO(KM_Delta)OTE(KM_Star);\", \"comment\": \"星形接触器输出（与角形互锁）\"}, {\"text\": \"XIC(KM_Main)XIC(T_Star.DN)XIO(KM_Star)TON(T_Gap,100,0);\", \"comment\": \"星形断开后死区间隔计时\"}, {\"text\": \"XIC(KM_Main)XIC(T_Gap.DN)XIO(KM_Star)OTE(KM_Delta);\", \"comment\": \"间隔计满且星形断开后吸合角形接触器\"}]"
+    }
+  }
+]

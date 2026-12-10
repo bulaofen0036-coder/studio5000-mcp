@@ -1,0 +1,35 @@
+[
+  {
+    "tool": "CreateDataType",
+    "args": {
+      "name": "UDT_Motor",
+      "description": "电机控制与运行统计 UDT（用于 C07_MotorArray）",
+      "members": "[{\"name\": \"CmdRun\", \"dataType\": \"BOOL\", \"description\": \"运行命令\"}, {\"name\": \"FbRun\", \"dataType\": \"BOOL\", \"description\": \"运行反馈\"}, {\"name\": \"FaultIn\", \"dataType\": \"BOOL\", \"description\": \"外部故障信号\"}, {\"name\": \"Reset\", \"dataType\": \"BOOL\", \"description\": \"故障复位\"}, {\"name\": \"RunOut\", \"dataType\": \"BOOL\", \"description\": \"运行输出\"}, {\"name\": \"FaultLatched\", \"dataType\": \"BOOL\", \"description\": \"故障锁存\"}, {\"name\": \"RunMs\", \"dataType\": \"DINT\", \"description\": \"累计运行毫秒\"}, {\"name\": \"RunSec\", \"dataType\": \"DINT\", \"description\": \"累计运行秒\"}, {\"name\": \"RunHours\", \"dataType\": \"REAL\", \"description\": \"累计运行小时\"}]"
+    }
+  },
+  {
+    "tool": "CreateProgram",
+    "args": {
+      "name": "C07_MotorArray",
+      "task": "MainTask",
+      "mainRoutine": "MainRoutine",
+      "mainRoutineType": "ST",
+      "description": "C07: 电机 UDT 数组 + ST FOR 循环批量处理 8 台电机（运行计时、故障汇总）"
+    }
+  },
+  {
+    "tool": "CreateTags",
+    "args": {
+      "program": "C07_MotorArray",
+      "tags": "[{\"name\": \"Motors\", \"dataType\": \"UDT_Motor\", \"dimensions\": \"8\", \"description\": \"8 台电机控制结构数组\"}, {\"name\": \"EStop_OK\", \"dataType\": \"BOOL\", \"value\": \"1\", \"description\": \"全局急停正常\"}, {\"name\": \"Reset_All\", \"dataType\": \"BOOL\", \"value\": \"0\", \"description\": \"一键复位全部电机故障\"}, {\"name\": \"Scan_Ms\", \"dataType\": \"DINT\", \"value\": \"10\", \"description\": \"任务扫描周期(ms)\"}, {\"name\": \"Running_Count\", \"dataType\": \"DINT\", \"value\": \"0\", \"description\": \"当前运行电机数量\"}, {\"name\": \"Fault_Count\", \"dataType\": \"DINT\", \"value\": \"0\", \"description\": \"当前故障电机数量\"}, {\"name\": \"Any_Fault\", \"dataType\": \"BOOL\", \"value\": \"0\", \"description\": \"任意电机故障汇总\"}, {\"name\": \"Fault_Mask\", \"dataType\": \"DINT\", \"value\": \"0\", \"description\": \"故障位掩码（Bit 0..7 对应电机 0..7）\"}, {\"name\": \"Total_RunSec\", \"dataType\": \"DINT\", \"value\": \"0\", \"description\": \"8 台电机累计运行总秒数\"}, {\"name\": \"i\", \"dataType\": \"DINT\", \"value\": \"0\", \"description\": \"循环索引\"}, {\"name\": \"bitVal\", \"dataType\": \"DINT\", \"value\": \"1\", \"description\": \"位掩码移位临时变量\"}]"
+    }
+  },
+  {
+    "tool": "WriteStRoutine",
+    "args": {
+      "program": "C07_MotorArray",
+      "routine": "MainRoutine",
+      "code": "// C07_MotorArray: ST FOR 循环批量控制 8 台电机、统计运行时间与故障汇总\nIF S:FS THEN\n    FOR i := 0 TO 7 BY 1 DO\n        Motors[i].RunOut := 0;\n        Motors[i].FaultLatched := 0;\n        Motors[i].RunMs := 0;\n        Motors[i].RunSec := 0;\n        Motors[i].RunHours := 0.0;\n    END_FOR;\nEND_IF;\n\nRunning_Count := 0;\nFault_Count := 0;\nFault_Mask := 0;\nTotal_RunSec := 0;\nbitVal := 1;\n\nFOR i := 0 TO 7 BY 1 DO\n    // 故障锁存（外部故障或急停）\n    IF Motors[i].FaultIn OR (NOT EStop_OK) THEN\n        Motors[i].FaultLatched := 1;\n    END_IF;\n\n    // 故障复位（单台或全局复位，且外部故障与急停均正常）\n    IF (Motors[i].Reset OR Reset_All) AND (NOT Motors[i].FaultIn) AND EStop_OK THEN\n        Motors[i].FaultLatched := 0;\n    END_IF;\n\n    // 运行输出\n    Motors[i].RunOut := Motors[i].CmdRun AND EStop_OK AND (NOT Motors[i].FaultLatched);\n\n    // 实际运行反馈有效时累计运行时间\n    IF Motors[i].RunOut AND Motors[i].FbRun THEN\n        Motors[i].RunMs := Motors[i].RunMs + Scan_Ms;\n        IF Motors[i].RunMs >= 1000 THEN\n            Motors[i].RunMs := Motors[i].RunMs - 1000;\n            Motors[i].RunSec := Motors[i].RunSec + 1;\n            Motors[i].RunHours := Motors[i].RunSec / 3600.0;\n        END_IF;\n    END_IF;\n\n    // 汇总统计\n    IF Motors[i].RunOut THEN\n        Running_Count := Running_Count + 1;\n    END_IF;\n    IF Motors[i].FaultLatched THEN\n        Fault_Count := Fault_Count + 1;\n        Fault_Mask := Fault_Mask OR bitVal;\n    END_IF;\n    Total_RunSec := Total_RunSec + Motors[i].RunSec;\n    bitVal := bitVal * 2;\nEND_FOR;\n\nAny_Fault := Fault_Count > 0;"
+    }
+  }
+]

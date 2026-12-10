@@ -1,0 +1,468 @@
+﻿<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<RSLogix5000Content SchemaRevision="1.0" SoftwareRevision="37.00" TargetName="C07_MotorArray" TargetType="Program" ContainsContext="true" ExportDate="Tue Dec 08 00:19:58 2026" ExportOptions="References NoRawData L5KData DecoratedData Context ProductDefinedTypes IOTags Dependencies ForceProtectedEncoding AllProjDocTrans">
+<Controller Use="Context" Name="AbCases">
+<DataTypes Use="Context">
+<DataType Name="BOOL" Family="NoFamily" Class="ProductDefined"/>
+<DataType Name="DINT" Family="NoFamily" Class="ProductDefined"/>
+<DataType Name="REAL" Family="NoFamily" Class="ProductDefined"/>
+<DataType Name="SINT" Family="NoFamily" Class="ProductDefined"/>
+<DataType Name="UDT_Motor" Family="NoFamily" Class="User">
+<Description>
+<![CDATA[电机控制与运行统计 UDT（用于 C07_MotorArray）]]>
+</Description>
+<Members>
+<Member Name="ZZZZZZZZZZUDT_Motor0" DataType="SINT" Dimension="0" Radix="Decimal" Hidden="true" ExternalAccess="Read/Write"/>
+<Member Name="CmdRun" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZUDT_Motor0" BitNumber="0" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[运行命令]]>
+</Description>
+</Member>
+<Member Name="FbRun" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZUDT_Motor0" BitNumber="1" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[运行反馈]]>
+</Description>
+</Member>
+<Member Name="FaultIn" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZUDT_Motor0" BitNumber="2" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[外部故障信号]]>
+</Description>
+</Member>
+<Member Name="Reset" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZUDT_Motor0" BitNumber="3" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[故障复位]]>
+</Description>
+</Member>
+<Member Name="RunOut" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZUDT_Motor0" BitNumber="4" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[运行输出]]>
+</Description>
+</Member>
+<Member Name="FaultLatched" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZUDT_Motor0" BitNumber="5" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[故障锁存]]>
+</Description>
+</Member>
+<Member Name="RunMs" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[累计运行毫秒]]>
+</Description>
+</Member>
+<Member Name="RunSec" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[累计运行秒]]>
+</Description>
+</Member>
+<Member Name="RunHours" DataType="REAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[累计运行小时]]>
+</Description>
+</Member>
+</Members>
+</DataType>
+</DataTypes>
+<Programs Use="Context">
+<Program Use="Target" Name="C07_MotorArray" TestEdits="false" MainRoutineName="MainRoutine" Disabled="false" UseAsFolder="false">
+<Description>
+<![CDATA[C07: 电机 UDT 数组 + ST FOR 循环批量处理 8 台电机（运行计时、故障汇总）]]>
+</Description>
+<Tags>
+<Tag Name="Any_Fault" TagType="Base" DataType="BOOL" Radix="Decimal" Constant="false" ExternalAccess="Read/Write" OpcUaAccess="None">
+<Description>
+<![CDATA[任意电机故障汇总]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[0]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="BOOL" Radix="Decimal" Value="0"/>
+</Data>
+</Tag>
+<Tag Name="bitVal" TagType="Base" DataType="DINT" Radix="Decimal" Constant="false" ExternalAccess="Read/Write" OpcUaAccess="None">
+<Description>
+<![CDATA[位掩码移位临时变量]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[1]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="DINT" Radix="Decimal" Value="1"/>
+</Data>
+</Tag>
+<Tag Name="EStop_OK" TagType="Base" DataType="BOOL" Radix="Decimal" Constant="false" ExternalAccess="Read/Write" OpcUaAccess="None">
+<Description>
+<![CDATA[全局急停正常]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[1]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="BOOL" Radix="Decimal" Value="1"/>
+</Data>
+</Tag>
+<Tag Name="Fault_Count" TagType="Base" DataType="DINT" Radix="Decimal" Constant="false" ExternalAccess="Read/Write" OpcUaAccess="None">
+<Description>
+<![CDATA[当前故障电机数量]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[0]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="DINT" Radix="Decimal" Value="0"/>
+</Data>
+</Tag>
+<Tag Name="Fault_Mask" TagType="Base" DataType="DINT" Radix="Decimal" Constant="false" ExternalAccess="Read/Write" OpcUaAccess="None">
+<Description>
+<![CDATA[故障位掩码（Bit 0..7 对应电机 0..7）]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[0]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="DINT" Radix="Decimal" Value="0"/>
+</Data>
+</Tag>
+<Tag Name="i" TagType="Base" DataType="DINT" Radix="Decimal" Constant="false" ExternalAccess="Read/Write" OpcUaAccess="None">
+<Description>
+<![CDATA[循环索引]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[0]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="DINT" Radix="Decimal" Value="0"/>
+</Data>
+</Tag>
+<Tag Name="Motors" TagType="Base" DataType="UDT_Motor" Dimensions="8" Constant="false" ExternalAccess="Read/Write" OpcUaAccess="None">
+<Description>
+<![CDATA[8 台电机控制结构数组]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[[[0,0,0,0.00000000e+000],[0,0,0,0.00000000e+000],[0,0,0,0.00000000e+000],[0,0,0,0.00000000e+000],[0,0,0,0.00000000e+000
+		],[0,0,0,0.00000000e+000],[0,0,0,0.00000000e+000],[0,0,0,0.00000000e+000]]]]>
+</Data>
+<Data Format="Decorated">
+<Array DataType="UDT_Motor" Dimensions="8">
+<Element Index="[0]">
+<Structure DataType="UDT_Motor">
+<DataValueMember Name="CmdRun" DataType="BOOL" Value="0"/>
+<DataValueMember Name="FbRun" DataType="BOOL" Value="0"/>
+<DataValueMember Name="FaultIn" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Reset" DataType="BOOL" Value="0"/>
+<DataValueMember Name="RunOut" DataType="BOOL" Value="0"/>
+<DataValueMember Name="FaultLatched" DataType="BOOL" Value="0"/>
+<DataValueMember Name="RunMs" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="RunSec" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="RunHours" DataType="REAL" Radix="Float" Value="0.0"/>
+</Structure>
+</Element>
+<Element Index="[1]">
+<Structure DataType="UDT_Motor">
+<DataValueMember Name="CmdRun" DataType="BOOL" Value="0"/>
+<DataValueMember Name="FbRun" DataType="BOOL" Value="0"/>
+<DataValueMember Name="FaultIn" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Reset" DataType="BOOL" Value="0"/>
+<DataValueMember Name="RunOut" DataType="BOOL" Value="0"/>
+<DataValueMember Name="FaultLatched" DataType="BOOL" Value="0"/>
+<DataValueMember Name="RunMs" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="RunSec" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="RunHours" DataType="REAL" Radix="Float" Value="0.0"/>
+</Structure>
+</Element>
+<Element Index="[2]">
+<Structure DataType="UDT_Motor">
+<DataValueMember Name="CmdRun" DataType="BOOL" Value="0"/>
+<DataValueMember Name="FbRun" DataType="BOOL" Value="0"/>
+<DataValueMember Name="FaultIn" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Reset" DataType="BOOL" Value="0"/>
+<DataValueMember Name="RunOut" DataType="BOOL" Value="0"/>
+<DataValueMember Name="FaultLatched" DataType="BOOL" Value="0"/>
+<DataValueMember Name="RunMs" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="RunSec" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="RunHours" DataType="REAL" Radix="Float" Value="0.0"/>
+</Structure>
+</Element>
+<Element Index="[3]">
+<Structure DataType="UDT_Motor">
+<DataValueMember Name="CmdRun" DataType="BOOL" Value="0"/>
+<DataValueMember Name="FbRun" DataType="BOOL" Value="0"/>
+<DataValueMember Name="FaultIn" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Reset" DataType="BOOL" Value="0"/>
+<DataValueMember Name="RunOut" DataType="BOOL" Value="0"/>
+<DataValueMember Name="FaultLatched" DataType="BOOL" Value="0"/>
+<DataValueMember Name="RunMs" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="RunSec" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="RunHours" DataType="REAL" Radix="Float" Value="0.0"/>
+</Structure>
+</Element>
+<Element Index="[4]">
+<Structure DataType="UDT_Motor">
+<DataValueMember Name="CmdRun" DataType="BOOL" Value="0"/>
+<DataValueMember Name="FbRun" DataType="BOOL" Value="0"/>
+<DataValueMember Name="FaultIn" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Reset" DataType="BOOL" Value="0"/>
+<DataValueMember Name="RunOut" DataType="BOOL" Value="0"/>
+<DataValueMember Name="FaultLatched" DataType="BOOL" Value="0"/>
+<DataValueMember Name="RunMs" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="RunSec" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="RunHours" DataType="REAL" Radix="Float" Value="0.0"/>
+</Structure>
+</Element>
+<Element Index="[5]">
+<Structure DataType="UDT_Motor">
+<DataValueMember Name="CmdRun" DataType="BOOL" Value="0"/>
+<DataValueMember Name="FbRun" DataType="BOOL" Value="0"/>
+<DataValueMember Name="FaultIn" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Reset" DataType="BOOL" Value="0"/>
+<DataValueMember Name="RunOut" DataType="BOOL" Value="0"/>
+<DataValueMember Name="FaultLatched" DataType="BOOL" Value="0"/>
+<DataValueMember Name="RunMs" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="RunSec" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="RunHours" DataType="REAL" Radix="Float" Value="0.0"/>
+</Structure>
+</Element>
+<Element Index="[6]">
+<Structure DataType="UDT_Motor">
+<DataValueMember Name="CmdRun" DataType="BOOL" Value="0"/>
+<DataValueMember Name="FbRun" DataType="BOOL" Value="0"/>
+<DataValueMember Name="FaultIn" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Reset" DataType="BOOL" Value="0"/>
+<DataValueMember Name="RunOut" DataType="BOOL" Value="0"/>
+<DataValueMember Name="FaultLatched" DataType="BOOL" Value="0"/>
+<DataValueMember Name="RunMs" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="RunSec" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="RunHours" DataType="REAL" Radix="Float" Value="0.0"/>
+</Structure>
+</Element>
+<Element Index="[7]">
+<Structure DataType="UDT_Motor">
+<DataValueMember Name="CmdRun" DataType="BOOL" Value="0"/>
+<DataValueMember Name="FbRun" DataType="BOOL" Value="0"/>
+<DataValueMember Name="FaultIn" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Reset" DataType="BOOL" Value="0"/>
+<DataValueMember Name="RunOut" DataType="BOOL" Value="0"/>
+<DataValueMember Name="FaultLatched" DataType="BOOL" Value="0"/>
+<DataValueMember Name="RunMs" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="RunSec" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="RunHours" DataType="REAL" Radix="Float" Value="0.0"/>
+</Structure>
+</Element>
+</Array>
+</Data>
+</Tag>
+<Tag Name="Reset_All" TagType="Base" DataType="BOOL" Radix="Decimal" Constant="false" ExternalAccess="Read/Write" OpcUaAccess="None">
+<Description>
+<![CDATA[一键复位全部电机故障]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[0]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="BOOL" Radix="Decimal" Value="0"/>
+</Data>
+</Tag>
+<Tag Name="Running_Count" TagType="Base" DataType="DINT" Radix="Decimal" Constant="false" ExternalAccess="Read/Write" OpcUaAccess="None">
+<Description>
+<![CDATA[当前运行电机数量]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[0]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="DINT" Radix="Decimal" Value="0"/>
+</Data>
+</Tag>
+<Tag Name="Scan_Ms" TagType="Base" DataType="DINT" Radix="Decimal" Constant="false" ExternalAccess="Read/Write" OpcUaAccess="None">
+<Description>
+<![CDATA[任务扫描周期(ms)]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[10]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="DINT" Radix="Decimal" Value="10"/>
+</Data>
+</Tag>
+<Tag Name="Total_RunSec" TagType="Base" DataType="DINT" Radix="Decimal" Constant="false" ExternalAccess="Read/Write" OpcUaAccess="None">
+<Description>
+<![CDATA[8 台电机累计运行总秒数]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[0]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="DINT" Radix="Decimal" Value="0"/>
+</Data>
+</Tag>
+</Tags>
+<Routines>
+<Routine Name="MainRoutine" Type="ST">
+<STContent>
+<Line Number="0">
+<![CDATA[// C07_MotorArray: ST FOR 循环批量控制 8 台电机、统计运行时间与故障汇总]]>
+</Line>
+<Line Number="1">
+<![CDATA[IF S:FS THEN]]>
+</Line>
+<Line Number="2">
+<![CDATA[    FOR i := 0 TO 7 BY 1 DO]]>
+</Line>
+<Line Number="3">
+<![CDATA[        Motors[i].RunOut := 0;]]>
+</Line>
+<Line Number="4">
+<![CDATA[        Motors[i].FaultLatched := 0;]]>
+</Line>
+<Line Number="5">
+<![CDATA[        Motors[i].RunMs := 0;]]>
+</Line>
+<Line Number="6">
+<![CDATA[        Motors[i].RunSec := 0;]]>
+</Line>
+<Line Number="7">
+<![CDATA[        Motors[i].RunHours := 0.0;]]>
+</Line>
+<Line Number="8">
+<![CDATA[    END_FOR;]]>
+</Line>
+<Line Number="9">
+<![CDATA[END_IF;]]>
+</Line>
+<Line Number="10">
+<![CDATA[]]>
+</Line>
+<Line Number="11">
+<![CDATA[Running_Count := 0;]]>
+</Line>
+<Line Number="12">
+<![CDATA[Fault_Count := 0;]]>
+</Line>
+<Line Number="13">
+<![CDATA[Fault_Mask := 0;]]>
+</Line>
+<Line Number="14">
+<![CDATA[Total_RunSec := 0;]]>
+</Line>
+<Line Number="15">
+<![CDATA[bitVal := 1;]]>
+</Line>
+<Line Number="16">
+<![CDATA[]]>
+</Line>
+<Line Number="17">
+<![CDATA[FOR i := 0 TO 7 BY 1 DO]]>
+</Line>
+<Line Number="18">
+<![CDATA[    // 故障锁存（外部故障或急停）]]>
+</Line>
+<Line Number="19">
+<![CDATA[    IF Motors[i].FaultIn OR (NOT EStop_OK) THEN]]>
+</Line>
+<Line Number="20">
+<![CDATA[        Motors[i].FaultLatched := 1;]]>
+</Line>
+<Line Number="21">
+<![CDATA[    END_IF;]]>
+</Line>
+<Line Number="22">
+<![CDATA[]]>
+</Line>
+<Line Number="23">
+<![CDATA[    // 故障复位（单台或全局复位，且外部故障与急停均正常）]]>
+</Line>
+<Line Number="24">
+<![CDATA[    IF (Motors[i].Reset OR Reset_All) AND (NOT Motors[i].FaultIn) AND EStop_OK THEN]]>
+</Line>
+<Line Number="25">
+<![CDATA[        Motors[i].FaultLatched := 0;]]>
+</Line>
+<Line Number="26">
+<![CDATA[    END_IF;]]>
+</Line>
+<Line Number="27">
+<![CDATA[]]>
+</Line>
+<Line Number="28">
+<![CDATA[    // 运行输出]]>
+</Line>
+<Line Number="29">
+<![CDATA[    Motors[i].RunOut := Motors[i].CmdRun AND EStop_OK AND (NOT Motors[i].FaultLatched);]]>
+</Line>
+<Line Number="30">
+<![CDATA[]]>
+</Line>
+<Line Number="31">
+<![CDATA[    // 实际运行反馈有效时累计运行时间]]>
+</Line>
+<Line Number="32">
+<![CDATA[    IF Motors[i].RunOut AND Motors[i].FbRun THEN]]>
+</Line>
+<Line Number="33">
+<![CDATA[        Motors[i].RunMs := Motors[i].RunMs + Scan_Ms;]]>
+</Line>
+<Line Number="34">
+<![CDATA[        IF Motors[i].RunMs >= 1000 THEN]]>
+</Line>
+<Line Number="35">
+<![CDATA[            Motors[i].RunMs := Motors[i].RunMs - 1000;]]>
+</Line>
+<Line Number="36">
+<![CDATA[            Motors[i].RunSec := Motors[i].RunSec + 1;]]>
+</Line>
+<Line Number="37">
+<![CDATA[            Motors[i].RunHours := Motors[i].RunSec / 3600.0;]]>
+</Line>
+<Line Number="38">
+<![CDATA[        END_IF;]]>
+</Line>
+<Line Number="39">
+<![CDATA[    END_IF;]]>
+</Line>
+<Line Number="40">
+<![CDATA[]]>
+</Line>
+<Line Number="41">
+<![CDATA[    // 汇总统计]]>
+</Line>
+<Line Number="42">
+<![CDATA[    IF Motors[i].RunOut THEN]]>
+</Line>
+<Line Number="43">
+<![CDATA[        Running_Count := Running_Count + 1;]]>
+</Line>
+<Line Number="44">
+<![CDATA[    END_IF;]]>
+</Line>
+<Line Number="45">
+<![CDATA[    IF Motors[i].FaultLatched THEN]]>
+</Line>
+<Line Number="46">
+<![CDATA[        Fault_Count := Fault_Count + 1;]]>
+</Line>
+<Line Number="47">
+<![CDATA[        Fault_Mask := Fault_Mask OR bitVal;]]>
+</Line>
+<Line Number="48">
+<![CDATA[    END_IF;]]>
+</Line>
+<Line Number="49">
+<![CDATA[    Total_RunSec := Total_RunSec + Motors[i].RunSec;]]>
+</Line>
+<Line Number="50">
+<![CDATA[    bitVal := bitVal * 2;]]>
+</Line>
+<Line Number="51">
+<![CDATA[END_FOR;]]>
+</Line>
+<Line Number="52">
+<![CDATA[]]>
+</Line>
+<Line Number="53">
+<![CDATA[Any_Fault := Fault_Count > 0;]]>
+</Line>
+</STContent>
+</Routine>
+</Routines>
+</Program>
+</Programs>
+</Controller>
+</RSLogix5000Content>

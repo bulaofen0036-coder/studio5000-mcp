@@ -1,0 +1,369 @@
+﻿<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<RSLogix5000Content SchemaRevision="1.0" SoftwareRevision="37.00" TargetName="AOG_SampleCode" TargetType="Controller" CurrentLanguage="en-US" ContainsContext="false" ExportDate="Sat Dec 05 14:22:17 2026" ExportOptions="NoRawData L5KData DecoratedData Dependencies ForceProtectedEncoding AllProjDocTrans">
+<Controller Use="Target" Name="AOG_SampleCode" ProcessorType="1756-L85E" MajorRev="37" MinorRev="11" ProjectCreationDate="Wed Dec 07 04:28:46 2016" LastModifiedDate="Sat Dec 05 13:35:25 2026" SFCExecutionControl="CurrentActive" SFCRestartPosition="MostRecent" SFCLastScan="DontScan" CommPath="AB_ETHIP-1\192.168.1.20"
+ ProjectSN="16#010e_de6f" MatchProjectToController="false" CanUseRPIFromProducer="false" InhibitAutomaticFirmwareUpdate="0" CurrentProjectLanguage="en-US" ControllerLanguage="en-US" PassThroughConfiguration="EnabledWithAppend" DownloadProjectDocumentationAndExtendedProperties="true" DownloadProjectCustomProperties="true" ReportMinorOverflow="false" AutoDiagsEnabled="false"
+ WebServerEnabled="false" DataExchangeId="{8B234BBB-6691-4076-8FB3-6C5D6E3BB1A6}">
+<RedundancyInfo Enabled="false" KeepTestEditsOnSwitchOver="false"/>
+<Security Code="0" ChangesToDetect="16#ffff_ffff_ffff_ffff"/>
+<SafetyInfo/>
+<DataTypes/>
+<Modules>
+<Module Name="Local" CatalogNumber="1756-L85E" Vendor="1" ProductType="14" ProductCode="168" Major="37" Minor="11" ParentModule="Local" ParentModPortId="1" Inhibited="false" MajorFault="true"
+>
+<EKey State="Disabled"/>
+<Ports>
+<Port Id="1" Address="0" Type="ICP" Upstream="false">
+<Bus Size="17"/>
+</Port>
+<Port Id="2" Type="Ethernet" Upstream="false">
+<Bus/>
+</Port>
+</Ports>
+</Module>
+</Modules>
+<AddOnInstructionDefinitions/>
+<Tags>
+<Tag Name="MyTimer" TagType="Base" DataType="TIMER" Constant="false" ExternalAccess="Read/Write" OpcUaAccess="None">
+<Data Format="L5K">
+<![CDATA[[0,20000,0]]]>
+</Data>
+<Data Format="Decorated">
+<Structure DataType="TIMER">
+<DataValueMember Name="PRE" DataType="DINT" Radix="Decimal" Value="20000"/>
+<DataValueMember Name="ACC" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="EN" DataType="BOOL" Value="0"/>
+<DataValueMember Name="TT" DataType="BOOL" Value="0"/>
+<DataValueMember Name="DN" DataType="BOOL" Value="0"/>
+</Structure>
+</Data>
+</Tag>
+<Tag Name="REALTag" TagType="Base" DataType="REAL" Radix="Float" Constant="false" ExternalAccess="Read/Write" OpcUaAccess="None" Max="3.40282347e+038" Min="-3.40282347e+038">
+<Description>
+<LocalizedDescription Lang="en-US">
+<![CDATA[Sample Description]]>
+</LocalizedDescription>
+</Description>
+<Data Format="L5K">
+<![CDATA[2.22222400e+001]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="REAL" Radix="Float" Value="22.22224"/>
+</Data>
+</Tag>
+<Tag Name="X" TagType="Base" DataType="REAL" Dimensions="100" Radix="Float" Constant="false" ExternalAccess="Read/Write" OpcUaAccess="None">
+<Data Format="L5K">
+<![CDATA[[0.00000000e+000,1.00000000e+001,2.00000000e+001,3.00000000e+001,4.00000000e+001,5.00000000e+001
+		,6.00000000e+001,7.00000000e+001,8.00000000e+001,9.00000000e+001,1.00000000e+002,1.10000000e+002
+		,1.20000000e+002,1.30000000e+002,1.40000000e+002,1.50000000e+002,1.60000000e+002,1.70000000e+002
+		,1.80000000e+002,1.90000000e+002,2.00000000e+002,2.10000000e+002,2.20000000e+002,2.30000000e+002
+		,2.40000000e+002,2.50000000e+002,2.60000000e+002,2.70000000e+002,2.80000000e+002,2.90000000e+002
+		,3.00000000e+002,3.10000000e+002,3.20000000e+002,3.30000000e+002,3.40000000e+002,3.50000000e+002
+		,3.60000000e+002,3.70000000e+002,3.80000000e+002,3.90000000e+002,4.00000000e+002,4.10000000e+002
+		,4.20000000e+002,4.30000000e+002,4.40000000e+002,4.50000000e+002,4.60000000e+002,4.70000000e+002
+		,4.80000000e+002,4.90000000e+002,5.00000000e+002,5.10000000e+002,5.20000000e+002,5.30000000e+002
+		,5.40000000e+002,5.50000000e+002,5.60000000e+002,5.70000000e+002,5.80000000e+002,5.90000000e+002
+		,6.00000000e+002,6.10000000e+002,6.20000000e+002,6.30000000e+002,6.40000000e+002,6.50000000e+002
+		,6.60000000e+002,6.70000000e+002,6.80000000e+002,6.90000000e+002,7.00000000e+002,7.10000000e+002
+		,7.20000000e+002,7.30000000e+002,7.40000000e+002,7.50000000e+002,7.60000000e+002,7.70000000e+002
+		,7.80000000e+002,7.90000000e+002,7.70000000e+002,7.60000000e+002,7.50000000e+002,8.30000000e+002
+		,8.40000000e+002,8.50000000e+002,8.60000000e+002,8.70000000e+002,8.80000000e+002,8.90000000e+002
+		,9.00000000e+002,9.10000000e+002,9.20000000e+002,9.30000000e+002,9.40000000e+002,9.50000000e+002
+		,9.60000000e+002,9.70000000e+002,9.80000000e+002,1.00000000e+003]]]>
+</Data>
+<Data Format="Decorated">
+<Array DataType="REAL" Dimensions="100" Radix="Float">
+<Element Index="[0]" Value="0.0"/>
+<Element Index="[1]" Value="10.0"/>
+<Element Index="[2]" Value="20.0"/>
+<Element Index="[3]" Value="30.0"/>
+<Element Index="[4]" Value="40.0"/>
+<Element Index="[5]" Value="50.0"/>
+<Element Index="[6]" Value="60.0"/>
+<Element Index="[7]" Value="70.0"/>
+<Element Index="[8]" Value="80.0"/>
+<Element Index="[9]" Value="90.0"/>
+<Element Index="[10]" Value="100.0"/>
+<Element Index="[11]" Value="110.0"/>
+<Element Index="[12]" Value="120.0"/>
+<Element Index="[13]" Value="130.0"/>
+<Element Index="[14]" Value="140.0"/>
+<Element Index="[15]" Value="150.0"/>
+<Element Index="[16]" Value="160.0"/>
+<Element Index="[17]" Value="170.0"/>
+<Element Index="[18]" Value="180.0"/>
+<Element Index="[19]" Value="190.0"/>
+<Element Index="[20]" Value="200.0"/>
+<Element Index="[21]" Value="210.0"/>
+<Element Index="[22]" Value="220.0"/>
+<Element Index="[23]" Value="230.0"/>
+<Element Index="[24]" Value="240.0"/>
+<Element Index="[25]" Value="250.0"/>
+<Element Index="[26]" Value="260.0"/>
+<Element Index="[27]" Value="270.0"/>
+<Element Index="[28]" Value="280.0"/>
+<Element Index="[29]" Value="290.0"/>
+<Element Index="[30]" Value="300.0"/>
+<Element Index="[31]" Value="310.0"/>
+<Element Index="[32]" Value="320.0"/>
+<Element Index="[33]" Value="330.0"/>
+<Element Index="[34]" Value="340.0"/>
+<Element Index="[35]" Value="350.0"/>
+<Element Index="[36]" Value="360.0"/>
+<Element Index="[37]" Value="370.0"/>
+<Element Index="[38]" Value="380.0"/>
+<Element Index="[39]" Value="390.0"/>
+<Element Index="[40]" Value="400.0"/>
+<Element Index="[41]" Value="410.0"/>
+<Element Index="[42]" Value="420.0"/>
+<Element Index="[43]" Value="430.0"/>
+<Element Index="[44]" Value="440.0"/>
+<Element Index="[45]" Value="450.0"/>
+<Element Index="[46]" Value="460.0"/>
+<Element Index="[47]" Value="470.0"/>
+<Element Index="[48]" Value="480.0"/>
+<Element Index="[49]" Value="490.0"/>
+<Element Index="[50]" Value="500.0"/>
+<Element Index="[51]" Value="510.0"/>
+<Element Index="[52]" Value="520.0"/>
+<Element Index="[53]" Value="530.0"/>
+<Element Index="[54]" Value="540.0"/>
+<Element Index="[55]" Value="550.0"/>
+<Element Index="[56]" Value="560.0"/>
+<Element Index="[57]" Value="570.0"/>
+<Element Index="[58]" Value="580.0"/>
+<Element Index="[59]" Value="590.0"/>
+<Element Index="[60]" Value="600.0"/>
+<Element Index="[61]" Value="610.0"/>
+<Element Index="[62]" Value="620.0"/>
+<Element Index="[63]" Value="630.0"/>
+<Element Index="[64]" Value="640.0"/>
+<Element Index="[65]" Value="650.0"/>
+<Element Index="[66]" Value="660.0"/>
+<Element Index="[67]" Value="670.0"/>
+<Element Index="[68]" Value="680.0"/>
+<Element Index="[69]" Value="690.0"/>
+<Element Index="[70]" Value="700.0"/>
+<Element Index="[71]" Value="710.0"/>
+<Element Index="[72]" Value="720.0"/>
+<Element Index="[73]" Value="730.0"/>
+<Element Index="[74]" Value="740.0"/>
+<Element Index="[75]" Value="750.0"/>
+<Element Index="[76]" Value="760.0"/>
+<Element Index="[77]" Value="770.0"/>
+<Element Index="[78]" Value="780.0"/>
+<Element Index="[79]" Value="790.0"/>
+<Element Index="[80]" Value="770.0"/>
+<Element Index="[81]" Value="760.0"/>
+<Element Index="[82]" Value="750.0"/>
+<Element Index="[83]" Value="830.0"/>
+<Element Index="[84]" Value="840.0"/>
+<Element Index="[85]" Value="850.0"/>
+<Element Index="[86]" Value="860.0"/>
+<Element Index="[87]" Value="870.0"/>
+<Element Index="[88]" Value="880.0"/>
+<Element Index="[89]" Value="890.0"/>
+<Element Index="[90]" Value="900.0"/>
+<Element Index="[91]" Value="910.0"/>
+<Element Index="[92]" Value="920.0"/>
+<Element Index="[93]" Value="930.0"/>
+<Element Index="[94]" Value="940.0"/>
+<Element Index="[95]" Value="950.0"/>
+<Element Index="[96]" Value="960.0"/>
+<Element Index="[97]" Value="970.0"/>
+<Element Index="[98]" Value="980.0"/>
+<Element Index="[99]" Value="1000.0"/>
+</Array>
+</Data>
+</Tag>
+<Tag Name="XMax" TagType="Base" DataType="REAL" Radix="Float" Constant="false" ExternalAccess="Read/Write" OpcUaAccess="None">
+<Data Format="L5K">
+<![CDATA[1.00000000e+003]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="REAL" Radix="Float" Value="1000.0"/>
+</Data>
+</Tag>
+<Tag Name="XMin" TagType="Base" DataType="REAL" Radix="Float" Constant="false" ExternalAccess="Read/Write" OpcUaAccess="None">
+<Data Format="L5K">
+<![CDATA[0.00000000e+000]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</Data>
+</Tag>
+<Tag Name="XYNumberOfPoints" TagType="Base" DataType="DINT" Radix="Decimal" Constant="false" ExternalAccess="Read/Write" OpcUaAccess="None">
+<Data Format="L5K">
+<![CDATA[100]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="DINT" Radix="Decimal" Value="100"/>
+</Data>
+</Tag>
+<Tag Name="Y" TagType="Base" DataType="REAL" Dimensions="100" Radix="Float" Constant="false" ExternalAccess="Read/Write" OpcUaAccess="None">
+<Data Format="L5K">
+<![CDATA[[0.00000000e+000,5.00000000e+000,1.00000000e+001,1.50000000e+001,2.00000000e+001,2.50000000e+001
+		,3.00000000e+001,3.50000000e+001,4.00000000e+001,4.50000000e+001,5.00000000e+001,5.50000000e+001
+		,6.00000000e+001,6.50000000e+001,7.00000000e+001,7.50000000e+001,8.00000000e+001,8.50000000e+001
+		,9.00000000e+001,9.50000000e+001,1.00000000e+002,1.05000000e+002,1.10000000e+002,1.15000000e+002
+		,1.20000000e+002,1.25000000e+002,1.30000000e+002,1.35000000e+002,1.40000000e+002,1.45000000e+002
+		,1.50000000e+002,1.55000000e+002,1.60000000e+002,1.60000000e+002,1.58000000e+002,1.55000000e+002
+		,1.50000000e+002,1.40000000e+002,1.35000000e+002,1.30000000e+002,1.30000000e+002,1.30000000e+002
+		,1.33000000e+002,1.35000000e+002,1.40000000e+002,1.54000000e+002,1.60000000e+002,1.65000000e+002
+		,1.70000000e+002,1.80000000e+002,1.85000000e+002,1.90000000e+002,1.95000000e+002,2.00000000e+002
+		,2.05000000e+002,2.10000000e+002,2.20000000e+002,2.30000000e+002,2.40000000e+002,2.45000000e+002
+		,2.50000000e+002,2.55000000e+002,2.60000000e+002,2.65000000e+002,2.70000000e+002,2.75000000e+002
+		,2.80000000e+002,2.85000000e+002,2.90000000e+002,2.95000000e+002,3.00000000e+002,3.10000000e+002
+		,3.20000000e+002,3.30000000e+002,3.40000000e+002,3.50000000e+002,3.55000000e+002,3.60000000e+002
+		,3.65000000e+002,3.70000000e+002,3.00000000e+002,2.00000000e+002,1.00000000e+002,4.10000000e+002
+		,4.20000000e+002,4.30000000e+002,4.40000000e+002,4.50000000e+002,4.60000000e+002,4.70000000e+002
+		,4.80000000e+002,4.90000000e+002,5.00000000e+002,5.00000000e+002,4.95000000e+002,4.90000000e+002
+		,4.90000000e+002,4.94000000e+002,4.96000000e+002,5.00000000e+002]]]>
+</Data>
+<Data Format="Decorated">
+<Array DataType="REAL" Dimensions="100" Radix="Float">
+<Element Index="[0]" Value="0.0"/>
+<Element Index="[1]" Value="5.0"/>
+<Element Index="[2]" Value="10.0"/>
+<Element Index="[3]" Value="15.0"/>
+<Element Index="[4]" Value="20.0"/>
+<Element Index="[5]" Value="25.0"/>
+<Element Index="[6]" Value="30.0"/>
+<Element Index="[7]" Value="35.0"/>
+<Element Index="[8]" Value="40.0"/>
+<Element Index="[9]" Value="45.0"/>
+<Element Index="[10]" Value="50.0"/>
+<Element Index="[11]" Value="55.0"/>
+<Element Index="[12]" Value="60.0"/>
+<Element Index="[13]" Value="65.0"/>
+<Element Index="[14]" Value="70.0"/>
+<Element Index="[15]" Value="75.0"/>
+<Element Index="[16]" Value="80.0"/>
+<Element Index="[17]" Value="85.0"/>
+<Element Index="[18]" Value="90.0"/>
+<Element Index="[19]" Value="95.0"/>
+<Element Index="[20]" Value="100.0"/>
+<Element Index="[21]" Value="105.0"/>
+<Element Index="[22]" Value="110.0"/>
+<Element Index="[23]" Value="115.0"/>
+<Element Index="[24]" Value="120.0"/>
+<Element Index="[25]" Value="125.0"/>
+<Element Index="[26]" Value="130.0"/>
+<Element Index="[27]" Value="135.0"/>
+<Element Index="[28]" Value="140.0"/>
+<Element Index="[29]" Value="145.0"/>
+<Element Index="[30]" Value="150.0"/>
+<Element Index="[31]" Value="155.0"/>
+<Element Index="[32]" Value="160.0"/>
+<Element Index="[33]" Value="160.0"/>
+<Element Index="[34]" Value="158.0"/>
+<Element Index="[35]" Value="155.0"/>
+<Element Index="[36]" Value="150.0"/>
+<Element Index="[37]" Value="140.0"/>
+<Element Index="[38]" Value="135.0"/>
+<Element Index="[39]" Value="130.0"/>
+<Element Index="[40]" Value="130.0"/>
+<Element Index="[41]" Value="130.0"/>
+<Element Index="[42]" Value="133.0"/>
+<Element Index="[43]" Value="135.0"/>
+<Element Index="[44]" Value="140.0"/>
+<Element Index="[45]" Value="154.0"/>
+<Element Index="[46]" Value="160.0"/>
+<Element Index="[47]" Value="165.0"/>
+<Element Index="[48]" Value="170.0"/>
+<Element Index="[49]" Value="180.0"/>
+<Element Index="[50]" Value="185.0"/>
+<Element Index="[51]" Value="190.0"/>
+<Element Index="[52]" Value="195.0"/>
+<Element Index="[53]" Value="200.0"/>
+<Element Index="[54]" Value="205.0"/>
+<Element Index="[55]" Value="210.0"/>
+<Element Index="[56]" Value="220.0"/>
+<Element Index="[57]" Value="230.0"/>
+<Element Index="[58]" Value="240.0"/>
+<Element Index="[59]" Value="245.0"/>
+<Element Index="[60]" Value="250.0"/>
+<Element Index="[61]" Value="255.0"/>
+<Element Index="[62]" Value="260.0"/>
+<Element Index="[63]" Value="265.0"/>
+<Element Index="[64]" Value="270.0"/>
+<Element Index="[65]" Value="275.0"/>
+<Element Index="[66]" Value="280.0"/>
+<Element Index="[67]" Value="285.0"/>
+<Element Index="[68]" Value="290.0"/>
+<Element Index="[69]" Value="295.0"/>
+<Element Index="[70]" Value="300.0"/>
+<Element Index="[71]" Value="310.0"/>
+<Element Index="[72]" Value="320.0"/>
+<Element Index="[73]" Value="330.0"/>
+<Element Index="[74]" Value="340.0"/>
+<Element Index="[75]" Value="350.0"/>
+<Element Index="[76]" Value="355.0"/>
+<Element Index="[77]" Value="360.0"/>
+<Element Index="[78]" Value="365.0"/>
+<Element Index="[79]" Value="370.0"/>
+<Element Index="[80]" Value="300.0"/>
+<Element Index="[81]" Value="200.0"/>
+<Element Index="[82]" Value="100.0"/>
+<Element Index="[83]" Value="410.0"/>
+<Element Index="[84]" Value="420.0"/>
+<Element Index="[85]" Value="430.0"/>
+<Element Index="[86]" Value="440.0"/>
+<Element Index="[87]" Value="450.0"/>
+<Element Index="[88]" Value="460.0"/>
+<Element Index="[89]" Value="470.0"/>
+<Element Index="[90]" Value="480.0"/>
+<Element Index="[91]" Value="490.0"/>
+<Element Index="[92]" Value="500.0"/>
+<Element Index="[93]" Value="500.0"/>
+<Element Index="[94]" Value="495.0"/>
+<Element Index="[95]" Value="490.0"/>
+<Element Index="[96]" Value="490.0"/>
+<Element Index="[97]" Value="494.0"/>
+<Element Index="[98]" Value="496.0"/>
+<Element Index="[99]" Value="500.0"/>
+</Array>
+</Data>
+</Tag>
+<Tag Name="YMax" TagType="Base" DataType="REAL" Radix="Float" Constant="false" ExternalAccess="Read/Write" OpcUaAccess="None">
+<Data Format="L5K">
+<![CDATA[1.00000000e+003]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="REAL" Radix="Float" Value="1000.0"/>
+</Data>
+</Tag>
+<Tag Name="YMin" TagType="Base" DataType="REAL" Radix="Float" Constant="false" ExternalAccess="Read/Write" OpcUaAccess="None">
+<Data Format="L5K">
+<![CDATA[0.00000000e+000]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</Data>
+</Tag>
+</Tags>
+<Programs>
+<Program Name="MainProgram" TestEdits="false" MainRoutineName="MainRoutine" Disabled="false" UseAsFolder="false">
+<Tags/>
+<Routines>
+<Routine Name="MainRoutine" Type="RLL"/>
+</Routines>
+</Program>
+</Programs>
+<Tasks>
+<Task Name="MainTask" Type="CONTINUOUS" Priority="10" Watchdog="500" DisableUpdateOutputs="false" InhibitTask="false" SynchronizeRedundancyDataDisabled="false">
+<ScheduledPrograms>
+<ScheduledProgram Name="MainProgram"/>
+</ScheduledPrograms>
+</Task>
+</Tasks>
+<CST MasterID="0"/>
+<WallClockTime LocalTimeAdjustment="0" TimeZone="0"/>
+<Trends/>
+<DataLogs/>
+<TimeSynchronize Priority1="128" Priority2="128" PTPEnable="false"/>
+<EthernetPorts>
+<EthernetPort Port="1" Label="1" PortEnabled="true"/>
+</EthernetPorts>
+<OpcUaInfo EnabledPorts=""/>
+</Controller>
+</RSLogix5000Content>

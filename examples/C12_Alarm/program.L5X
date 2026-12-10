@@ -1,0 +1,256 @@
+﻿<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<RSLogix5000Content SchemaRevision="1.0" SoftwareRevision="37.00" TargetName="C12_Alarm" TargetType="Program" ContainsContext="true" ExportDate="Tue Dec 08 00:20:12 2026" ExportOptions="References NoRawData L5KData DecoratedData Context ProductDefinedTypes IOTags Dependencies ForceProtectedEncoding AllProjDocTrans">
+<Controller Use="Context" Name="AbCases">
+<DataTypes Use="Context">
+<DataType Name="ALARM_DIGITAL" Family="NoFamily" Class="ProductDefined">
+<Members>
+<Member Name="DEAD_ZONE1" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="true" ExternalAccess="None"/>
+<Member Name="DEAD_ZONE2" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="true" ExternalAccess="None"/>
+<Member Name="DEAD_ZONE3" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="true" ExternalAccess="None"/>
+<Member Name="DEAD_ZONE4" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="true" ExternalAccess="None"/>
+<Member Name="DEAD_ZONE5" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="true" ExternalAccess="None"/>
+<Member Name="DEAD_ZONE6" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="true" ExternalAccess="None"/>
+<Member Name="DEAD_ZONE7" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="true" ExternalAccess="None"/>
+<Member Name="DEAD_ZONE8" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="true" ExternalAccess="None"/>
+<Member Name="DEAD_ZONE9" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="true" ExternalAccess="None"/>
+<Member Name="DEAD_ZONE10" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="true" ExternalAccess="None"/>
+<Member Name="AlarmControlFlags" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="true" ExternalAccess="Read/Write"/>
+<Member Name="EnableIn" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="AlarmControlFlags" BitNumber="0" ExternalAccess="Read/Write"/>
+<Member Name="In" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="AlarmControlFlags" BitNumber="1" ExternalAccess="Read/Write"/>
+<Member Name="InFault" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="AlarmControlFlags" BitNumber="2" ExternalAccess="Read/Write"/>
+<Member Name="Condition" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="AlarmControlFlags" BitNumber="3" ExternalAccess="Read/Write"/>
+<Member Name="AckRequired" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="AlarmControlFlags" BitNumber="4" ExternalAccess="Read/Write"/>
+<Member Name="Latched" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="AlarmControlFlags" BitNumber="5" ExternalAccess="Read/Write"/>
+<Member Name="ProgAck" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="AlarmControlFlags" BitNumber="6" ExternalAccess="Read/Write"/>
+<Member Name="OperAck" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="AlarmControlFlags" BitNumber="7" ExternalAccess="Read/Write"/>
+<Member Name="ProgReset" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="AlarmControlFlags" BitNumber="8" ExternalAccess="Read/Write"/>
+<Member Name="OperReset" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="AlarmControlFlags" BitNumber="9" ExternalAccess="Read/Write"/>
+<Member Name="ProgSuppress" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="AlarmControlFlags" BitNumber="10" ExternalAccess="Read/Write"/>
+<Member Name="OperSuppress" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="AlarmControlFlags" BitNumber="11" ExternalAccess="Read/Write"/>
+<Member Name="ProgUnsuppress" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="AlarmControlFlags" BitNumber="12" ExternalAccess="Read/Write"/>
+<Member Name="OperUnsuppress" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="AlarmControlFlags" BitNumber="13" ExternalAccess="Read/Write"/>
+<Member Name="OperShelve" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="AlarmControlFlags" BitNumber="14" ExternalAccess="Read/Write"/>
+<Member Name="ProgUnshelve" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="AlarmControlFlags" BitNumber="15" ExternalAccess="Read/Write"/>
+<Member Name="OperUnshelve" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="AlarmControlFlags" BitNumber="16" ExternalAccess="Read/Write"/>
+<Member Name="ProgDisable" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="AlarmControlFlags" BitNumber="17" ExternalAccess="Read/Write"/>
+<Member Name="OperDisable" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="AlarmControlFlags" BitNumber="18" ExternalAccess="Read/Write"/>
+<Member Name="ProgEnable" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="AlarmControlFlags" BitNumber="19" ExternalAccess="Read/Write"/>
+<Member Name="OperEnable" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="AlarmControlFlags" BitNumber="20" ExternalAccess="Read/Write"/>
+<Member Name="AlarmCountReset" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="AlarmControlFlags" BitNumber="21" ExternalAccess="Read/Write"/>
+<Member Name="UseProgTime" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="AlarmControlFlags" BitNumber="22" ExternalAccess="Read/Write"/>
+<Member Name="DEAD_ZONE11" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="true" ExternalAccess="None"/>
+<Member Name="ProgTime" DataType="LINT" Dimension="0" Radix="Date/Time" Hidden="false" ExternalAccess="Read/Write"/>
+<Member Name="Severity" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write"/>
+<Member Name="MinDurationPRE" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write"/>
+<Member Name="ShelveDuration" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write"/>
+<Member Name="MaxShelveDuration" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write"/>
+<Member Name="AlarmStatusFlags" DataType="INT" Dimension="0" Radix="Decimal" Hidden="true" ExternalAccess="Read/Write"/>
+<Member Name="EnableOut" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="AlarmStatusFlags" BitNumber="0" ExternalAccess="Read/Write"/>
+<Member Name="InAlarm" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="AlarmStatusFlags" BitNumber="1" ExternalAccess="Read/Write"/>
+<Member Name="Acked" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="AlarmStatusFlags" BitNumber="2" ExternalAccess="Read/Write"/>
+<Member Name="InAlarmUnack" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="AlarmStatusFlags" BitNumber="3" ExternalAccess="Read/Write"/>
+<Member Name="Suppressed" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="AlarmStatusFlags" BitNumber="4" ExternalAccess="Read/Write"/>
+<Member Name="Shelved" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="AlarmStatusFlags" BitNumber="5" ExternalAccess="Read/Write"/>
+<Member Name="Disabled" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="AlarmStatusFlags" BitNumber="6" ExternalAccess="Read/Write"/>
+<Member Name="Commissioned" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="AlarmStatusFlags" BitNumber="7" ExternalAccess="Read/Write"/>
+<Member Name="DEAD_ZONE12" DataType="INT" Dimension="0" Radix="Decimal" Hidden="true" ExternalAccess="None"/>
+<Member Name="DEAD_ZONE13" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="true" ExternalAccess="None"/>
+<Member Name="MinDurationACC" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write"/>
+<Member Name="DEAD_ZONE14" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="true" ExternalAccess="None"/>
+<Member Name="AlarmCount" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write"/>
+<Member Name="DEAD_ZONE15" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="true" ExternalAccess="None"/>
+<Member Name="InAlarmTime" DataType="LINT" Dimension="0" Radix="Date/Time" Hidden="false" ExternalAccess="Read/Write"/>
+<Member Name="AckTime" DataType="LINT" Dimension="0" Radix="Date/Time" Hidden="false" ExternalAccess="Read/Write"/>
+<Member Name="RetToNormalTime" DataType="LINT" Dimension="0" Radix="Date/Time" Hidden="false" ExternalAccess="Read/Write"/>
+<Member Name="AlarmCountResetTime" DataType="LINT" Dimension="0" Radix="Date/Time" Hidden="false" ExternalAccess="Read/Write"/>
+<Member Name="ShelveTime" DataType="LINT" Dimension="0" Radix="Date/Time" Hidden="false" ExternalAccess="Read/Write"/>
+<Member Name="UnshelveTime" DataType="LINT" Dimension="0" Radix="Date/Time" Hidden="false" ExternalAccess="Read/Write"/>
+<Member Name="Status" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write"/>
+<Member Name="InstructFault" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="Status" BitNumber="0" ExternalAccess="Read/Write"/>
+<Member Name="InFaulted" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="Status" BitNumber="1" ExternalAccess="Read/Write"/>
+<Member Name="SeverityInv" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="Status" BitNumber="2" ExternalAccess="Read/Write"/>
+<Member Name="DEAD_ZONE16" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="true" ExternalAccess="None"/>
+</Members>
+</DataType>
+<DataType Name="BOOL" Family="NoFamily" Class="ProductDefined"/>
+<DataType Name="DINT" Family="NoFamily" Class="ProductDefined"/>
+<DataType Name="INT" Family="NoFamily" Class="ProductDefined"/>
+<DataType Name="LINT" Family="NoFamily" Class="ProductDefined"/>
+</DataTypes>
+<Tags Use="Context">
+<Tag Name="ALMD_HighLevel" TagType="Base" DataType="ALARM_DIGITAL" ExternalAccess="Read/Write" OpcUaAccess="None">
+<Description>
+<![CDATA[C12: 高液位数字量指令报警（ALMD，需确认且锁存）]]>
+</Description>
+<Data Format="Alarm">
+<AlarmDigitalParameters Severity="800" MinDurationPRE="500" ShelveDuration="0" MaxShelveDuration="0" ProgTime="DT#1970-01-01-00:00:00.000_000Z" EnableIn="false" In="false" InFault="false" Condition="false" AckRequired="true" Latched="true"
+ ProgAck="false" OperAck="false" ProgReset="false" OperReset="false" ProgSuppress="false" OperSuppress="false" ProgUnsuppress="false" OperUnsuppress="false" OperShelve="false" ProgUnshelve="false" OperUnshelve="false"
+ ProgDisable="false" OperDisable="false" ProgEnable="false" OperEnable="false" AlarmCountReset="false" UseProgTime="false"/>
+<AlarmConfig>
+<Messages>
+<Message Type="AM">
+<Text Lang="en-US">
+<![CDATA[C12: 高液位数字量指令报警（ALMD，需确认且锁存）]]>
+</Text>
+</Message>
+</Messages>
+</AlarmConfig>
+</Data>
+</Tag>
+</Tags>
+<Programs Use="Context">
+<Program Use="Target" Name="C12_Alarm" TestEdits="false" MainRoutineName="MainRoutine" Disabled="false" UseAsFolder="false">
+<Description>
+<![CDATA[C12: ALMD 数字报警 + 确认/复位 + 声光输出]]>
+</Description>
+<Tags>
+<Tag Name="Ack_PB" TagType="Base" DataType="BOOL" Radix="Decimal" Constant="false" ExternalAccess="Read/Write" OpcUaAccess="None">
+<Description>
+<![CDATA[报警确认按钮]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[0]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="BOOL" Radix="Decimal" Value="0"/>
+</Data>
+</Tag>
+<Tag Name="Alarm_Input" TagType="Base" DataType="BOOL" Radix="Decimal" Constant="false" ExternalAccess="Read/Write" OpcUaAccess="None">
+<Description>
+<![CDATA[报警触发输入（如高液位开关）]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[0]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="BOOL" Radix="Decimal" Value="0"/>
+</Data>
+</Tag>
+<Tag Name="Alm_Active" TagType="Base" DataType="BOOL" Radix="Decimal" Constant="false" ExternalAccess="Read/Write" OpcUaAccess="None">
+<Description>
+<![CDATA[报警激活状态]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[0]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="BOOL" Radix="Decimal" Value="0"/>
+</Data>
+</Tag>
+<Tag Name="Alm_Unacked" TagType="Base" DataType="BOOL" Radix="Decimal" Constant="false" ExternalAccess="Read/Write" OpcUaAccess="None">
+<Description>
+<![CDATA[报警未确认状态]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[0]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="BOOL" Radix="Decimal" Value="0"/>
+</Data>
+</Tag>
+<Tag Name="Disable_Alm" TagType="Base" DataType="BOOL" Radix="Decimal" Constant="false" ExternalAccess="Read/Write" OpcUaAccess="None">
+<Description>
+<![CDATA[报警禁用命令]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[0]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="BOOL" Radix="Decimal" Value="0"/>
+</Data>
+</Tag>
+<Tag Name="Enable_Alm" TagType="Base" DataType="BOOL" Radix="Decimal" Constant="false" ExternalAccess="Read/Write" OpcUaAccess="None">
+<Description>
+<![CDATA[报警使能命令]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[0]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="BOOL" Radix="Decimal" Value="0"/>
+</Data>
+</Tag>
+<Tag Name="Horn_Out" TagType="Base" DataType="BOOL" Radix="Decimal" Constant="false" ExternalAccess="Read/Write" OpcUaAccess="None">
+<Description>
+<![CDATA[声光蜂鸣器输出（未确认时响）]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[0]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="BOOL" Radix="Decimal" Value="0"/>
+</Data>
+</Tag>
+<Tag Name="Lamp_Out" TagType="Base" DataType="BOOL" Radix="Decimal" Constant="false" ExternalAccess="Read/Write" OpcUaAccess="None">
+<Description>
+<![CDATA[报警指示灯输出（激活或未确认时亮）]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[0]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="BOOL" Radix="Decimal" Value="0"/>
+</Data>
+</Tag>
+<Tag Name="Reset_PB" TagType="Base" DataType="BOOL" Radix="Decimal" Constant="false" ExternalAccess="Read/Write" OpcUaAccess="None">
+<Description>
+<![CDATA[报警复位按钮]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[0]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="BOOL" Radix="Decimal" Value="0"/>
+</Data>
+</Tag>
+</Tags>
+<Routines>
+<Routine Name="MainRoutine" Type="RLL">
+<RLLContent>
+<Rung Number="0" Type="N">
+<Comment>
+<![CDATA[执行 ALMD 数字量报警指令（含确认、复位、禁/使能）]]>
+</Comment>
+<Text>
+<![CDATA[XIC(Alarm_Input)ALMD(ALMD_HighLevel,Ack_PB,Reset_PB,Disable_Alm,Enable_Alm);]]>
+</Text>
+</Rung>
+<Rung Number="1" Type="N">
+<Comment>
+<![CDATA[映射报警激活状态]]>
+</Comment>
+<Text>
+<![CDATA[XIC(ALMD_HighLevel.InAlarm)OTE(Alm_Active);]]>
+</Text>
+</Rung>
+<Rung Number="2" Type="N">
+<Comment>
+<![CDATA[映射报警未确认状态（激活且未确认）]]>
+</Comment>
+<Text>
+<![CDATA[XIC(ALMD_HighLevel.InAlarm)XIO(ALMD_HighLevel.Acked)OTE(Alm_Unacked);]]>
+</Text>
+</Rung>
+<Rung Number="3" Type="N">
+<Comment>
+<![CDATA[未确认时驱动声光蜂鸣器]]>
+</Comment>
+<Text>
+<![CDATA[XIC(Alm_Unacked)OTE(Horn_Out);]]>
+</Text>
+</Rung>
+<Rung Number="4" Type="N">
+<Comment>
+<![CDATA[报警激活或未确认时点亮指示灯]]>
+</Comment>
+<Text>
+<![CDATA[[XIC(Alm_Active) ,XIC(Alm_Unacked) ]OTE(Lamp_Out);]]>
+</Text>
+</Rung>
+</RLLContent>
+</Routine>
+</Routines>
+</Program>
+</Programs>
+</Controller>
+</RSLogix5000Content>
